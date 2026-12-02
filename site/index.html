@@ -1,0 +1,919 @@
+<title>神崎琴音 KANZAKI KOTONE</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="俳優、歌い手、書き手。神崎琴音の仕事と生活と、生存の記録。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hina+Mincho&family=Shippori+Mincho+B1:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+/* Layout: 公演パンフレットの組み（横組み）。大見出しは細い明朝で軽く、本文は読みやすい明朝。出演作は配役表、全活動は絞り込める年表。差し色は校正の青鉛筆で、1ページに1か所だけ囲みを入れる */
+:root{
+  --bg:#F5F6F7; --paper:#FCFCFD; --fg:#23272C; --muted:#636970; --line:#CDD2D8; --pencil:#3557A3; --soft:#E3E8F1;
+
+  --f-display:"Hina Mincho","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  --f-gothic:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","YuGothic",sans-serif;
+
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px;
+  --t-xs:11px; --t-sm:13px; --t-base:15px; --t-md:18px; --t-lg:24px; --t-xl:36px; --t-2xl:56px;
+  --lh-body:1.95; --lh-tight:1.3; --measure:34em; --radius:2px; --wrap:1120px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#16181B; --paper:#1D2024; --fg:#E6E7E9; --muted:#9AA0A7; --line:#34383D; --pencil:#93ABE0; --soft:#1F2636; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#16181B; --paper:#1D2024; --fg:#E6E7E9; --muted:#9AA0A7; --line:#34383D; --pencil:#93ABE0; --soft:#1F2636; color-scheme:dark; }
+
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-mincho);font-size:var(--t-base);line-height:var(--lh-body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:720px){ .wrap{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))} }
+p{margin:0}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+a:hover{color:var(--pencil)}
+:focus-visible{outline:2px solid var(--pencil);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+.label{font-family:var(--f-gothic);font-size:var(--t-xs);letter-spacing:.2em;color:var(--muted);text-transform:uppercase;line-height:1.4;font-weight:400}
+.ext::after{content:" ↗";font-family:var(--f-gothic);font-size:.85em;color:var(--muted)}
+
+/* ヘッダー */
+.site-head{border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s-3) var(--s-6);padding-block:var(--s-4)}
+.brand{font-family:var(--f-display);font-size:var(--t-md);letter-spacing:.16em;text-decoration:none}
+.brand .label{margin-left:var(--s-2);letter-spacing:.24em}
+.nav{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);list-style:none;margin:0;padding:0;font-size:var(--t-base);letter-spacing:.1em}
+.nav a{text-decoration:none;padding-block:2px;border-bottom:1px solid transparent}
+.nav a[aria-current="page"]{border-bottom-color:var(--pencil);color:var(--pencil)}
+
+/* 見出し */
+.sec{display:grid;gap:var(--s-5);padding-block:var(--s-8) 0}
+.sec-head{display:flex;align-items:baseline;gap:var(--s-2) var(--s-3);flex-wrap:wrap;border-top:1px solid var(--fg);padding-top:var(--s-3)}
+.sec-head h2{margin:0;font-size:var(--t-lg);font-weight:500;letter-spacing:.1em;line-height:var(--lh-tight)}
+.sec-head .note{margin-left:auto;font-family:var(--f-gothic);font-size:var(--t-sm);color:var(--muted)}
+.sec-lead{font-family:var(--f-gothic);font-size:var(--t-sm);color:var(--muted);line-height:1.8}
+.sub-head{display:flex;align-items:baseline;gap:var(--s-3);margin:0;font-size:var(--t-md);font-weight:500;letter-spacing:.08em}
+
+/* ページの頭（細い明朝） */
+.page-head{display:grid;gap:var(--s-6);padding-block:var(--s-8) 0}
+.page-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--s-2) var(--s-4)}
+.page-title h1{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(34px,4.6vw,52px);letter-spacing:.2em;line-height:1.25;text-wrap:balance}
+.page-title.long h1{font-size:clamp(24px,3.2vw,36px);letter-spacing:.08em;line-height:1.5}
+.page-title .label{letter-spacing:.3em}
+.head-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:var(--s-7);align-items:start}
+.prose{display:grid;gap:var(--s-4);max-width:var(--measure);font-size:var(--t-md);line-height:2.1}
+.prose.base{font-size:var(--t-base);line-height:2}
+.figure{margin:0;display:grid;gap:var(--s-2)}
+.figure img{width:100%}
+.cap{font-family:var(--f-gothic);font-size:var(--t-xs);color:var(--muted);line-height:1.7;letter-spacing:.04em}
+.cap b{font-family:var(--f-mincho);font-weight:500;color:var(--fg);font-size:var(--t-sm);letter-spacing:.02em}
+
+/* トップ */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s-7);align-items:end;padding-block:var(--s-8) 0}
+.hero-text{display:grid;gap:var(--s-4);padding-bottom:var(--s-6)}
+.hero-text h1{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(44px,6vw,68px);letter-spacing:.22em;line-height:1.15}
+.hero-text .tag{font-size:var(--t-md);letter-spacing:.12em}
+.hero-text .roles{font-family:var(--f-gothic);font-size:var(--t-sm);color:var(--muted);line-height:1.9;max-width:24em}
+
+/* 青鉛筆 */
+.pencil{position:relative;white-space:nowrap}
+.pencil svg{position:absolute;left:-16%;top:-28%;width:132%;height:156%;overflow:visible;pointer-events:none}
+.pencil path{fill:none;stroke:var(--pencil);stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+@media (prefers-reduced-motion:no-preference){
+  .pencil path{stroke-dasharray:420;stroke-dashoffset:0;animation:draw 1.1s .5s ease-out backwards}
+  @keyframes draw{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+}
+
+/* 演目 */
+.prog{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-7)}
+.prog li{border-bottom:1px solid var(--line)}
+.prog a{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:var(--s-2) var(--s-4);padding:var(--s-4) 0;text-decoration:none}
+.prog .n{font-size:var(--t-lg);letter-spacing:.12em;font-weight:500}
+.prog .d{font-family:var(--f-gothic);font-size:var(--t-sm);color:var(--muted);min-width:0}
+.prog .arrow{font-family:var(--f-gothic);color:var(--muted)}
+.prog a:hover .arrow,.prog a:hover .n{color:var(--pencil)}
+
+/* 配役表 */
+.cast{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
+.cast li{border-bottom:1px solid var(--line)}
+.cast a{display:flex;align-items:baseline;gap:var(--s-3);padding-block:var(--s-3);text-decoration:none;font-size:var(--t-md);line-height:1.6}
+.cast .yr{font-family:var(--f-gothic);font-variant-numeric:tabular-nums;color:var(--muted);font-size:var(--t-sm);width:3em;flex:none}
+.cast .w{min-width:0}
+.cast .g{display:block;font-family:var(--f-gothic);font-size:var(--t-xs);color:var(--muted);letter-spacing:.08em;line-height:1.6}
+.cast .lead{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-6px);min-width:var(--s-5)}
+.cast .role{flex:none;font-size:var(--t-base);text-align:right;max-width:42%}
+.cast .arrow{flex:none;font-family:var(--f-gothic);color:var(--muted);font-size:var(--t-sm)}
+.cast a:hover .w,.cast a:hover .arrow{color:var(--pencil)}
+
+/* 一覧 */
+.record{display:grid}
+.yr-group{display:grid;grid-template-columns:5em minmax(0,1fr);gap:var(--s-4);padding-block:var(--s-3);border-top:1px solid var(--line)}
+.yr-group:last-child{border-bottom:1px solid var(--line)}
+.yr-group > .y{font-family:var(--f-gothic);font-variant-numeric:tabular-nums;font-size:var(--t-base);letter-spacing:.06em;line-height:1.8}
+.yr-group ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-3)}
+.yr-group li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--s-4);align-items:baseline}
+.yr-group .t{font-size:var(--t-base);line-height:1.8;justify-self:start}
+.yr-group .m{grid-column:1;font-family:var(--f-gothic);font-size:var(--t-sm);color:var(--muted);line-height:1.7}
+.yr-group .tags{grid-column:2;grid-row:1 / span 2;display:flex;gap:var(--s-1);flex-wrap:wrap;justify-content:flex-end}
+.yr-group a.t{text-decoration:none;border-bottom:1px solid var(--line)}
+.yr-group a.t::after{content:" →";font-family:var(--f-gothic);font-size:var(--t-sm);color:var(--muted)}
+.yr-group a.t:hover{border-color:var(--pencil)}
+.record-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--s-7);align-items:start}
+.chip{display:inline-block;font-family:var(--f-gothic);font-size:var(--t-xs);line-height:1.8;padding:0 var(--s-2);border-radius:var(--radius);background:var(--soft);color:var(--fg);letter-spacing:.04em;white-space:nowrap}
+
+/* 絞り込み */
+.filter{display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center}
+.filter button{appearance:none;font:inherit;font-family:var(--f-gothic);font-size:var(--t-sm);letter-spacing:.06em;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:var(--s-1) var(--s-4);cursor:pointer;line-height:1.7}
+.filter button:hover{border-color:var(--pencil);color:var(--pencil)}
+.filter button[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.filter .count{font-family:var(--f-gothic);font-size:var(--t-sm);color:var(--muted);margin-left:var(--s-2)}
+
+/* 動画 */
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:var(--s-5)}
+.video{display:grid;gap:var(--s-2);align-content:start;text-decoration:none}
+.video .thumb{position:relative;display:block;aspect-ratio:16/9;max-width:100%;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.video .thumb img{width:100%;height:100%;object-fit:cover}
+.video .thumb::after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;
+  background:rgba(20,22,25,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='white'/%3E%3C/svg%3E") center/26px no-repeat;transition:transform .2s}
+.video:hover .thumb::after{transform:scale(1.08)}
+.video .t{font-size:var(--t-md);line-height:var(--lh-tight);font-weight:500;margin-top:var(--s-1)}
+.video .m{font-family:var(--f-gothic);font-size:var(--t-sm);color:var(--muted);line-height:1.8}
+.video .go{font-family:var(--f-gothic);font-size:var(--t-xs);color:var(--pencil);letter-spacing:.08em}
+
+/* 書く */
+.works-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5)}
+.wcard{display:grid;gap:var(--s-2);align-content:start;text-decoration:none}
+.wcard .img{aspect-ratio:4/3;max-width:100%;overflow:hidden;background:var(--paper)}
+.wcard .img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.wcard .t{font-size:var(--t-md);line-height:1.5;font-weight:500;margin-top:var(--s-1)}
+.wcard .m{font-family:var(--f-gothic);font-size:var(--t-sm);color:var(--muted)}
+.wcard:hover .t{color:var(--pencil)}
+.pubs{list-style:none;margin:0;padding:0;display:grid}
+.pub{display:grid;grid-template-columns:5em minmax(0,1fr) minmax(0,10rem);gap:var(--s-4) var(--s-5);padding-block:var(--s-5);border-top:1px solid var(--line)}
+.pub:last-child{border-bottom:1px solid var(--line)}
+.pub .y{font-family:var(--f-gothic);font-variant-numeric:tabular-nums;line-height:1.9}
+.pub .body{display:grid;gap:var(--s-2);max-width:40em;align-content:start}
+.pub h3{margin:0;font-size:var(--t-md);font-weight:500;line-height:1.6;letter-spacing:.02em}
+.pub p{font-size:var(--t-base);line-height:1.95}
+.pub .m{font-family:var(--f-gothic);font-size:var(--t-sm);color:var(--muted);line-height:1.8}
+.pub .pimg img{width:100%;border:1px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);font-family:var(--f-gothic);font-size:var(--t-sm);list-style:none;margin:0;padding:0}
+.links a{text-decoration:none;border-bottom:1px solid var(--line)}
+.links a:hover{border-color:var(--pencil)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s-6)}
+.shelf-col{display:grid;gap:var(--s-3);align-content:start}
+.shelf ul{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
+.shelf li{border-bottom:1px solid var(--line);padding-block:var(--s-3);display:grid;gap:2px}
+.shelf a{font-size:var(--t-base);text-decoration:none}
+.shelf .m{font-family:var(--f-gothic);font-size:var(--t-sm);color:var(--muted);line-height:1.7}
+
+/* 作品ページ */
+.crumb{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);align-items:baseline;font-family:var(--f-gothic);font-size:var(--t-sm);color:var(--muted)}
+.crumb a{text-decoration:none}
+.back-btn{appearance:none;font:inherit;font-family:var(--f-gothic);font-size:var(--t-sm);color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:2px var(--s-3);cursor:pointer;line-height:1.7}
+.back-btn:hover{border-color:var(--pencil);color:var(--pencil)}
+.back-btn-link{display:inline-block;font-family:var(--f-gothic);font-size:var(--t-sm);color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px var(--s-3);line-height:1.7}
+.back-btn-link:hover{border-color:var(--pencil);color:var(--pencil)}
+.work-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,20rem);gap:var(--s-7);align-items:start;padding-top:var(--s-6)}
+.work-main{display:grid;gap:var(--s-5);min-width:0}
+.work-main > p{max-width:var(--measure);font-size:var(--t-base);line-height:2}
+.work-main > h2{margin:var(--s-5) 0 0;font-family:var(--f-gothic);font-size:var(--t-xs);font-weight:500;letter-spacing:.2em;color:var(--muted);border-top:1px solid var(--fg);padding-top:var(--s-3);text-transform:uppercase}
+.work-main > h2:first-child{margin-top:0}
+.work-main > h3{margin:var(--s-2) 0 0;font-size:var(--t-md);font-weight:500;letter-spacing:.06em}
+.work-main > blockquote{margin:0;padding-left:var(--s-4);border-left:1px solid var(--pencil);max-width:var(--measure)}
+.work-main ul.bul{margin:0;padding-left:1.2em;display:grid;gap:var(--s-1)}
+.work-aside{display:grid;gap:var(--s-5);align-content:start}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s-2) var(--s-4);margin:0;font-size:var(--t-sm);border-top:1px solid var(--fg);padding-top:var(--s-3);align-content:start}
+.meta dt{font-family:var(--f-gothic);font-size:var(--t-xs);color:var(--muted);letter-spacing:.06em;line-height:2.1;white-space:nowrap}
+.meta dd{margin:0;line-height:1.8;min-width:0;overflow-wrap:anywhere}
+.flyers{display:grid;gap:var(--s-3)}
+.flyers img{width:100%;border:1px solid var(--line)}
+.gallery{columns:3 220px;column-gap:var(--s-4)}
+.gallery figure{margin:0 0 var(--s-4);break-inside:avoid;display:grid;gap:var(--s-2)}
+.gallery figure img{width:100%}
+.work-main .gallery{columns:2 220px}
+.news-logo{max-width:28rem;background:#FFFFFF;padding:var(--s-4) var(--s-5);border:1px solid var(--line)}
+.cast-names{font-size:var(--t-base);line-height:2.1;max-width:40em}
+.cast-names b{font-weight:600;color:var(--pencil)}
+.empty-note{font-family:var(--f-gothic);font-size:var(--t-sm);color:var(--muted)}
+
+/* 写真 */
+.series{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:var(--s-6) var(--s-5)}
+.series a{display:grid;gap:var(--s-2);text-decoration:none;align-content:start}
+.series .img{aspect-ratio:3/4;overflow:hidden;background:var(--paper)}
+.series img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.series a:hover img{transform:scale(1.02)}
+.series .n{font-family:var(--f-gothic);font-size:var(--t-xs);color:var(--muted);letter-spacing:.06em}
+.photo-gallery{columns:3 260px;column-gap:var(--s-4)}
+.photo-gallery img{width:100%;margin-bottom:var(--s-4);break-inside:avoid}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4)}
+.strip a{display:block;text-decoration:none}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.strip .cap{margin-top:var(--s-2)}
+
+/* フッター */
+.site-foot{margin-top:var(--s-9);border-top:1px solid var(--fg)}
+.site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s-4) var(--s-6);padding-block:var(--s-5) var(--s-7)}
+.site-foot .who{font-family:var(--f-display);font-size:var(--t-base);letter-spacing:.16em}
+.site-foot ul{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);list-style:none;margin:0;padding:0;font-family:var(--f-gothic);font-size:var(--t-sm);letter-spacing:.04em}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:var(--s-5);padding-block:var(--s-6) 0}
+  .hero-text{padding-bottom:0}
+  .hero-fig{order:-1}
+  .page-head{padding-block:var(--s-7) 0}
+  .head-body,.work-body{grid-template-columns:1fr;gap:var(--s-6)}
+  .head-body .figure{max-width:26rem}
+  .work-aside{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+  .prog,.record-cols{grid-template-columns:1fr}
+  .works-cards{grid-template-columns:1fr 1fr}
+  .pub{grid-template-columns:4em minmax(0,1fr)}
+  .pub .pimg{grid-column:2;max-width:12rem}
+  .sec{padding-block:var(--s-7) 0}
+}
+@media (max-width:520px){
+  .prose{font-size:var(--t-base);line-height:2.05}
+  .cast a{flex-wrap:wrap;gap:0 var(--s-3)}
+  .cast .lead{display:none}
+  .cast .w{flex:1}
+  .cast .role{max-width:none;flex-basis:100%;padding-left:calc(3em + var(--s-3));text-align:left;font-size:var(--t-sm);color:var(--muted);order:5}
+  .yr-group,.pub{grid-template-columns:3.6em minmax(0,1fr);gap:var(--s-3)}
+  .yr-group li{grid-template-columns:1fr}
+  .yr-group .tags{grid-column:1;grid-row:auto;justify-content:flex-start;margin-top:2px}
+  .prog .d{grid-column:1 / -1;grid-row:2}
+  .works-cards{grid-template-columns:1fr}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip a:nth-child(3){display:none}
+  .meta{grid-template-columns:1fr;gap:0}
+  .meta dd{margin-bottom:var(--s-2)}
+}
+@media (prefers-reduced-motion:no-preference){
+  main:not([hidden]){animation:enter .4s ease both}
+  @keyframes enter{from{opacity:.3}to{opacity:1}}
+}
+</style>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top">神崎琴音<span class="label">KANZAKI KOTONE</span></a>
+    <nav aria-label="サイト内">
+      <ul class="nav">
+        <li><a href="#news" data-nav="news">NEWS</a></li>
+        <li><a href="#acting" data-nav="acting">演じる</a></li>
+        <li><a href="#singing" data-nav="singing">歌う</a></li>
+        <li><a href="#writing" data-nav="writing">書く</a></li>
+        <li><a href="#teaching" data-nav="teaching">教える</a></li>
+        <li><a href="#photo" data-nav="photo">写真</a></li>
+        <li><a href="#history" data-nav="history">年表</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= トップ ================= -->
+<main id="view-top" data-view="top">
+  <div class="wrap">
+    <section class="hero" aria-labelledby="top-title">
+      <div class="hero-text">
+        <span class="label">KANZAKI KOTONE</span>
+        <h1 id="top-title">神崎琴音</h1>
+        <p class="tag">「琴線に触れる」の琴です。</p>
+        <p class="roles">俳優、歌い手、歌唱指導、詩、エッセイ、インターネット、アルコール、情緒、愛。</p>
+      </div>
+      <figure class="figure hero-fig">
+        <img src="img/pt-2021-uchida.jpg" width="1400" height="933" alt="夕暮れの多摩川沿いで、ピンクのシャツを着て横を向く神崎琴音">
+        <figcaption class="cap">photo by Tomoyuki Uchida</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec" aria-labelledby="about-title">
+      <div class="sec-head"><h2 id="about-title">ABOUT</h2></div>
+      <div class="prose">
+        <p>何をしている人なのかを並べているうちに、何によって生きている人なのかへ、少しずつ近づいていきます。</p>
+        <p>演じること、歌うこと、書くこと。<br>誰かと居合わせること。<br>人生が交差するところに立ち、そのときの現在地を確かめること。</p>
+        <p>生きているあいだ、人は選び続ける。<br>選ばなかったものも、偶然そこにあったものも抱えながら、自分の人生を編集していく。</p>
+        <p>作品をつくることも、生きることも、その繰り返しなのかもしれません。</p>
+        <p>ここには、そうして残ってきた神崎琴音の仕事と生活と、生存の記録を置いています。</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="prog-title">
+      <div class="sec-head"><h2 id="prog-title">演目</h2><span class="label">WORKS</span></div>
+      <ul class="prog">
+        <li><a href="#acting"><span class="n">演じる</span><span class="d">舞台、ミュージカル、一人芝居</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#singing"><span class="n">歌う</span><span class="d">ミュージカル、ライブ</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#writing"><span class="n">書く</span><span class="d">詩、エッセイ、寄稿</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#teaching"><span class="n">教える</span><span class="d">歌唱指導</span><span class="arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+    </section>
+
+    <section class="sec" aria-labelledby="cast-title">
+      <div class="sec-head"><h2 id="cast-title">代表作</h2><span class="label">SELECTED WORKS</span><a class="note" href="#history">全活動の年表へ →</a></div>
+      <ul class="cast">
+        <li><a href="#w-oku"><span class="yr">2026</span><span class="w">ライブ『奥の細道』<span class="g">演じる・歌う・書く</span></span><span class="lead"></span><span class="role">構成・テキスト・歌唱</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#w-seizenso"><span class="yr">2022</span><span class="w">自主企画『生前葬』<span class="g">演じる・歌う・書く</span></span><span class="lead"></span><span class="role">企画・出演・歌唱・詩</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#w-dattara"><span class="yr">2021</span><span class="w">『だったらもう、どうにでもなれよ』<span class="g">演じる</span></span><span class="lead"></span><span class="role">えりか役（ヒロイン）</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#w-iine"><span class="yr">2021</span><span class="w">#いいねしてくれた人がもし詩だったとしたときの最初の一文を考える<span class="g">書く</span></span><span class="lead"></span><span class="role">連作詩作・企画</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#w-gene"><span class="yr">2020</span><span class="w">『ジーンを殺さないで』<span class="g">演じる</span></span><span class="lead"></span><span class="role">ゾキリス役</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#w-rasen"><span class="yr">2018</span><span class="w">一人芝居『特別な女の子であるための螺旋階段』<span class="g">演じる・書く</span></span><span class="lead"></span><span class="role">作・構成・出演</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#w-sanpo"><span class="yr">2018</span><span class="w">ただの散歩のつもりだったの<span class="g">書く</span></span><span class="lead"></span><span class="role">エッセイ・出版</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#w-previous"><span class="yr">2015</span><span class="w">ミュージカル『Previous Day』<span class="g">演じる・歌う</span></span><span class="lead"></span><span class="role">女の子役</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#w-42nd"><span class="yr">2014</span><span class="w">ミュージカル『42nd Street』<span class="g">演じる・歌う</span></span><span class="lead"></span><span class="role">ドロシー・ブロック役</span><span class="arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+    </section>
+
+    <section class="sec" aria-labelledby="photo-pre-title">
+      <div class="sec-head"><h2 id="photo-pre-title">写真</h2><span class="label">PHOTO</span><a class="note" href="#photo">すべての写真へ →</a></div>
+      <div class="strip">
+        <a href="#p-03b859af"><img src="img/pt-2026-shikano.jpg" width="833" height="1250" alt="窓辺の光の中の神崎琴音" loading="lazy"><p class="cap"><b>人生の小さな定点観測</b><br>photo by Yuiko Shikano</p></a>
+        <a href="#p-038a6c3e"><img src="img/n/183c6adf31f7.jpg" width="640" height="960" alt="『42nd Street』で白い毛皮をまとう神崎琴音" loading="lazy"><p class="cap"><b>『42nd Street』</b><br>2014　ドロシー役</p></a>
+        <a href="#p-6450625b"><img src="img/pt-2020-komura.jpg" width="800" height="1200" alt="畳に横たわり、こちらを見る神崎琴音" loading="lazy"><p class="cap"><b>リスペクトのあるヌードフォトを残してもらいたい、という願い</b><br>photo by コムラマイ</p></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ================= NEWS ================= -->
+<main id="view-news" data-view="news" hidden>
+  <div class="wrap">
+    <section class="page-head" aria-labelledby="news-title">
+      <div class="page-title"><h1 id="news-title">NEWS</h1><span class="label">お知らせ</span></div>
+      <p class="sec-lead">これからの出演情報をお知らせします。</p>
+    </section>
+
+    <article class="sec news-item" aria-labelledby="news-haru" style="padding-top:var(--s-6)">
+      <div class="sec-head"><h2 id="news-haru">ミュージカル『はるうらら』</h2><span class="label">2027.3.19 — 3.22</span><span class="note"><span class="chip">演じる</span> <span class="chip">歌う</span></span></div>
+      <div class="work-body" style="padding-top:var(--s-2)">
+        <div class="work-main">
+          <p>takaYAMAmoto企画 vol.5として、2027年春に上演される新作オリジナルミュージカル『はるうらら』に出演します。</p>
+          <p>満開の桜の下で、家族とのすれ違いや忘れられない記憶、叶えたい夢を抱えた人々が出会い、それぞれの「これから」を見つけていく物語です。楽曲はすべてオリジナルです。</p>
+          <p><a class="ext" href="https://musicallovevariati.wixsite.com/home/next1" target="_blank" rel="noopener">公式サイトで作品紹介を読む</a></p>
+          <h2>CAST</h2>
+          <p class="cast-names">大久保舞咲　梶浦恵　佐々木徳子　山崎花凜　川上夏希　<b>神崎琴音</b>　霧生桃乃　黒尾ヒカル　鹿田悟　竹中智咲　玉川光起　富井仁美　林慶　星野咲笑　宮城朝陽（EARLYWING）<br>and more...<br>蘆川晶祥</p>
+          <div class="gallery">
+            <figure><img src="img/news/haru-cast-front.jpg" width="1080" height="1350" alt="『はるうらら』キャストビジュアル1" loading="lazy"></figure>
+            <figure><img src="img/news/haru-cast-back.jpg" width="1080" height="1350" alt="『はるうらら』キャストビジュアル2" loading="lazy"></figure>
+          </div>
+          <h2>STAFF</h2>
+          <ul class="credits"><li>脚本・作詞：山木はじめ（takaYAMAmoto企画）</li><li>演出・照明：高山和大（takaYAMAmoto企画）</li><li>音楽監督：SOY</li><li>演出助手：瀬戸下海地</li></ul>
+          <p class="empty-note">シアターグリーン若手団体支援企画 Sprout Support適用作品</p>
+        </div>
+        <aside class="work-aside">
+          <dl class="meta">
+            <dt>公演日</dt><dd>2027年3月19日（金）〜3月22日（月・祝）</dd>
+            <dt>会場</dt><dd>THEATER GREEN BASE THEATER<br>〒171-0022 東京都豊島区南池袋2-20-4</dd>
+            <dt>団体・企画</dt><dd>takaYAMAmoto企画 vol.5</dd>
+            <dt>ジャンル</dt><dd>ミュージカル</dd>
+            <dt>出演スケジュール</dt><dd>後日発表</dd>
+            <dt>公式サイト</dt><dd><a class="ext" href="https://musicallovevariati.wixsite.com/home/next1" target="_blank" rel="noopener">takaYAMAmoto企画</a></dd>
+          </dl>
+          <div class="flyers"><img src="img/news/haru-flyer.jpg" width="1080" height="1350" alt="ミュージカル『はるうらら』のフライヤー" loading="lazy"></div>
+        </aside>
+      </div>
+    </article>
+  </div>
+</main>
+
+<!-- ================= 演じる ================= -->
+<main id="view-acting" data-view="acting" hidden>
+  <div class="wrap">
+    <section class="page-head" aria-labelledby="acting-title">
+      <div class="page-title"><h1 id="acting-title">演じる</h1><span class="label">ACTING</span></div>
+      <div class="head-body">
+        <div class="prose">
+          <p>生きている身体と感情の質感を、居合わせたみなさんに取りこぼさずにお渡しするための声とことばで、そこにたしかな存在を立ち上げる。</p>
+          <p>そんな俳優でありたいです。</p>
+        </div>
+        <figure class="figure">
+          <img src="img/st-gene.jpg" width="1400" height="932" alt="『ジーンを殺さないで』の舞台でテーブルにつく神崎琴音" loading="lazy">
+          <figcaption class="cap"><b>『ジーンを殺さないで』</b>　2020　ゾキリス役</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="sec" aria-labelledby="acting-sample">
+      <div class="sec-head"><h2 id="acting-sample">演技サンプル</h2><span class="label">ACTING SAMPLE</span></div>
+      <div class="videos">
+        <a class="video" href="https://www.youtube.com/watch?v=mlgZ11SjFlY" target="_blank" rel="noopener"><span class="thumb"><img src="img/yt/mlgZ11SjFlY.jpg" alt="" loading="lazy"></span><span class="t">映画『夜空はいつでも最高密度の青色だ』より</span><span class="m">既存作品の一場面を用いた演技サンプル。</span><span class="go">YouTubeで見る ↗</span></a>
+        <a class="video" href="https://www.youtube.com/watch?v=zCnWV_8re6w" target="_blank" rel="noopener"><span class="thumb"><img src="img/yt/zCnWV_8re6w.jpg" alt="" loading="lazy"></span><span class="t">一人芝居『それでも』</span><span class="m">2022年『生前葬』にて上演。書き下ろしの物語と自身の詩による一人芝居。</span><span class="go">YouTubeで見る ↗</span></a>
+      </div>
+    </section>
+    <section class="sec" aria-labelledby="acting-selected">
+      <div class="sec-head"><h2 id="acting-selected">代表作</h2><span class="label">SELECTED WORKS</span></div>
+      <ul class="cast">
+        <li><a href="#w-seizenso"><span class="yr">2022</span><span class="w">生前葬</span><span class="lead"></span><span class="role">企画・出演・歌唱・詩</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#w-dattara"><span class="yr">2021</span><span class="w">だったらもう、どうにでもなれよ</span><span class="lead"></span><span class="role">えりか役（ヒロイン）</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#w-gene"><span class="yr">2020</span><span class="w">ジーンを殺さないで</span><span class="lead"></span><span class="role">ゾキリス役</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#w-42nd"><span class="yr">2014</span><span class="w">42nd Street</span><span class="lead"></span><span class="role">ドロシー・ブロック役（主要キャスト）</span><span class="arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+    </section>
+    <section class="sec" aria-labelledby="acting-all">
+      <div class="sec-head"><h2 id="acting-all">全出演歴（演じる）</h2><span class="label">ALL WORKS｜ACTING</span></div>
+      <p class="sec-lead">演じる仕事に絞った出演歴です。各作品からフライヤーとクレジットを見られます。歌う・書く・教えるを含むすべての活動は<a href="#history">年表</a>にまとめています。</p>
+      <div class="record-cols" data-list="演じる"><p class="empty-note">読み込み中…</p></div>
+    </section>
+  </div>
+</main>
+
+<!-- ================= 歌う ================= -->
+<main id="view-singing" data-view="singing" hidden>
+  <div class="wrap">
+    <section class="page-head" aria-labelledby="singing-title">
+      <div class="page-title"><h1 id="singing-title">歌う</h1><span class="label">SINGING</span></div>
+      <div class="head-body">
+        <div class="prose">
+          <p>わたしのたましいは、生まれたときからずっと歌っていた。</p>
+          <p>歌っているその瞬間だけは、どこまでも自由であること。<br>わたしの歌声に一番最初に救われる存在が、わたし自身であること。<br>それが、歌とわたしを永遠に繋ぐ約束です。</p>
+          <p>わたしが死んだら、天国でも歌っているのかな、と思われたい。<br>歌うように、鮮明に生きたい。</p>
+          <p>わたしのたましいは、死ぬまでずっと歌っている。</p>
+        </div>
+        <figure class="figure">
+          <img src="img/n/01c3020a859b.jpg" width="640" height="960" alt="『42nd Street』で松葉杖をついて歌う神崎琴音" loading="lazy">
+          <figcaption class="cap"><b>『42nd Street』</b>　2014　ドロシー役</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="sec" aria-labelledby="singing-sample">
+      <div class="sec-head"><h2 id="singing-sample">歌唱サンプル</h2><span class="label">SINGING SAMPLE</span></div>
+      <div class="videos">
+        <a class="video" href="https://www.youtube.com/watch?v=gu2hT9H5YU4" target="_blank" rel="noopener"><span class="thumb"><img src="img/yt/gu2hT9H5YU4.jpg" alt="" loading="lazy"></span><span class="t">Astonishing</span><span class="m">ミュージカル『Little Women』より｜2022『生前葬』</span><span class="go">YouTubeで見る ↗</span></a>
+        <a class="video" href="https://www.youtube.com/watch?v=mUOpG7SzH78" target="_blank" rel="noopener"><span class="thumb"><img src="img/yt/mUOpG7SzH78.jpg" alt="" loading="lazy"></span><span class="t">どうして私だけ</span><span class="m">ミュージカル『Previous Day』より｜2015</span><span class="go">YouTubeで見る ↗</span></a>
+        <a class="video" href="https://www.youtube.com/watch?v=9IZoJHrOlH0" target="_blank" rel="noopener"><span class="thumb"><img src="img/yt/9IZoJHrOlH0.jpg" alt="" loading="lazy"></span><span class="t">異星人と熱帯夜</span><span class="m">Cody・Lee(李)｜2022『生前葬』</span><span class="go">YouTubeで見る ↗</span></a>
+      </div>
+    </section>
+    <section class="sec" aria-labelledby="singing-selected">
+      <div class="sec-head"><h2 id="singing-selected">代表作</h2><span class="label">SELECTED WORKS</span></div>
+      <ul class="cast">
+        <li><a href="#w-oku"><span class="yr">2026</span><span class="w">奥の細道</span><span class="lead"></span><span class="role">構成・テキスト・歌唱</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#w-seizenso"><span class="yr">2022</span><span class="w">生前葬</span><span class="lead"></span><span class="role">企画・出演・歌唱・詩</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#w-ikizu"><span class="yr">2019</span><span class="w">生きづらいぶ</span><span class="lead"></span><span class="role">構成・出演</span><span class="arrow" aria-hidden="true">→</span></a></li>
+        <li><a href="#w-previous"><span class="yr">2015</span><span class="w">Previous Day</span><span class="lead"></span><span class="role">女の子役</span><span class="arrow" aria-hidden="true">→</span></a></li>
+      </ul>
+    </section>
+    <section class="sec" aria-labelledby="singing-all">
+      <div class="sec-head"><h2 id="singing-all">全出演歴（歌う）</h2><span class="label">ALL WORKS｜SINGING</span></div>
+      <p class="sec-lead">歌う仕事に絞った出演歴です。各作品からフライヤーとクレジットを見られます。演じる・書く・教えるを含むすべての活動は<a href="#history">年表</a>にまとめています。</p>
+      <div class="record-cols" data-list="歌う"><p class="empty-note">読み込み中…</p></div>
+    </section>
+  </div>
+</main>
+
+<!-- ================= 書く ================= -->
+<main id="view-writing" data-view="writing" hidden>
+  <div class="wrap">
+    <section class="page-head" aria-labelledby="writing-title">
+      <div class="page-title"><h1 id="writing-title">書く</h1><span class="label">WRITING</span></div>
+    </section>
+    <section class="sec" aria-labelledby="writing-selected" style="padding-top:var(--s-6)">
+      <div class="sec-head"><h2 id="writing-selected">代表作</h2><span class="label">SELECTED WORKS</span></div>
+      <div class="works-cards">
+        <a class="wcard" href="#w-rasen"><span class="img"><img src="img/w/w-rasen.jpg" width="1280" height="669" alt="一人芝居『特別な女の子であるための螺旋階段』の上演風景" loading="lazy"></span><span class="t">特別な女の子であるための螺旋階段｜一人芝居</span><span class="m">2018　作・構成・出演</span></a>
+        <a class="wcard" href="#w-iine"><span class="img"><img src="img/w/w-iine.jpg" width="1400" height="776" alt="連作詩の投稿を並べた画面" loading="lazy"></span><span class="t">#いいねしてくれた人がもし詩だったとしたときの最初の一文を考える｜連作詩</span><span class="m">2021　連作詩作・企画</span></a>
+        <a class="wcard" href="#w-sanpo"><span class="img"><img src="img/w/w-sanpo.jpg" width="882" height="1275" alt="『ただの散歩のつもりだったの』の表紙" loading="lazy"></span><span class="t">ただの散歩のつもりだったの｜出版</span><span class="m">2018　エッセイ・出版</span></a>
+      </div>
+    </section>
+    <section class="sec" aria-labelledby="pubs-title">
+      <div class="sec-head"><h2 id="pubs-title">受賞・掲載・寄稿</h2><span class="label">PUBLICATIONS</span></div>
+      <ul class="pubs">
+        <li class="pub"><span class="y">2026</span><div class="body">
+          <h3>螺旋階段の詩</h3>
+          <p>パフォーマンスユニットcoinさんのダンス公演に寄せて、詩を書き下ろしました。</p>
+          <ul class="links"><li><a href="#w-film9">イマーシブ・ダンスショー「film9」 →</a></li><li><a class="ext" href="https://note.com/kotone_zoro/n/n664abdbe3e6c" target="_blank" rel="noopener">「螺旋階段の詩」を読む</a></li></ul>
+        </div><a class="pimg" href="#w-film9"><img src="img/w/f9-1.jpg" width="1120" height="1400" alt="イマーシブ・ダンスショー「film9」のビジュアル" loading="lazy"></a></li>
+        <li class="pub" id="pub-zine"><span class="y">2026</span><div class="body">
+          <h3>たましいのコペルニクス的転回点から見る景色</h3>
+          <p>俳優、桜田実和さんの26歳記念ZINEに「変化」をテーマにエッセイを寄稿しました。</p>
+          <p class="m">丸山風音「すこやかなからだ」 / 神崎琴音「たましいのコペルニクス的転回点から見る景色」 / 木川 流「1PB(ペタバイト)の人生」 / 島川 柊「蛹の中」<br>※有料コンテンツのため、全文は購入者のみが閲覧可能となっています。</p>
+        </div><span class="pimg"><img src="img/w/w-zine.jpg" width="979" height="1400" alt="桜田実和さんの26歳記念ZINEの表紙" loading="lazy"></span></li>
+        <li class="pub"><span class="y">2024</span><div class="body">
+          <h3>夜の体温</h3>
+          <p>パフォーマンスユニットcoinさんのダンス公演に寄せて、詩を書き下ろしました。</p>
+          <ul class="links"><li><a href="#w-tokyo">イマーシブ・ダンスショー「東京夜行」 →</a></li><li><a class="ext" href="https://note.com/kotone_zoro/n/n82c4179d55b7?magazine_key=mdce269954e4b" target="_blank" rel="noopener">「夜の体温」を読む</a></li></ul>
+        </div><a class="pimg" href="#w-tokyo"><img src="img/w/tky-1.jpg" width="541" height="800" alt="イマーシブ・ダンスショー「東京夜行」のビジュアル" loading="lazy"></a></li>
+        <li class="pub"><span class="y">2022</span><div class="body">
+          <h3>第18回「文芸思潮」現代詩賞 入選</h3>
+          <p class="m">『グレープフルーツの詩』『愛の詩』『無限と琴線の詩』</p>
+          <ul class="links"><li><a href="#w-bungei">詳細 →</a></li></ul>
+        </div><a class="pimg" href="#w-bungei"><img src="img/w/bun-2.jpg" width="990" height="1400" alt="『文芸思潮』の表紙" loading="lazy"></a></li>
+        <li class="pub" id="pub-shes"><span class="y">2018</span><div class="body">
+          <h3>自分との約束を思い出すとき</h3>
+          <p>自分らしく生きる女性を祝福するライフ&amp;カルチャーコミュニティ She is<br>2018年1月の特集「Dear コンプレックス」VOICE公募企画</p>
+          <p class="m">応募作『自分との約束を思い出すとき』が、「格闘と祝福。みんなで考えた『#Dearコンプレックス』」にて紹介。</p>
+          <ul class="links"><li><a class="ext" href="https://note.com/kotone_zoro/n/n270db99ca42e?magazine_key=md3e06f8e65c5" target="_blank" rel="noopener">『自分との約束を思い出すとき』本文を読む</a></li><li><a class="ext" href="https://web.archive.org/web/20190916160120/https://sheishere.jp/members/article/201802-hakuru/" target="_blank" rel="noopener">webアーカイブ</a></li></ul>
+        </div></li>
+        <li class="pub" id="pub-nogare"><span class="y">2015</span><div class="body">
+          <h3>のがれの町 インタビュー</h3>
+          <p class="m">早稲田大学平山郁夫記念ボランティアセンター（WAVOC）主催演劇公演「のがれの町～エピセンタ」に学生キャストとして参加した際のインタビュー記事。</p>
+          <ul class="links"><li><a class="ext" href="http://nogarenomachi2015.blog.fc2.com/blog-entry-14.html" target="_blank" rel="noopener">インタビュー記事</a></li><li><a href="#w-nogare">のがれの町～エピセンタ →</a></li></ul>
+        </div></li>
+      </ul>
+    </section>
+    <section class="sec" aria-labelledby="library-title">
+      <div class="sec-head"><h2 id="library-title">本棚</h2><span class="label">LIBRARY</span><a class="note ext" href="https://note.com/kotone_zoro" target="_blank" rel="noopener">note｜エッセイ、詩、フィクション、日記等の全作品はこちら</a></div>
+      <div class="shelf">
+        <div class="shelf-col">
+          <h3 class="sub-head">詩の本棚</h3>
+          <ul>
+            <li><a class="ext" href="https://note.com/kotone_zoro/m/mdce269954e4b" target="_blank" rel="noopener">note｜詩のマガジン</a><span class="m">最も抜け漏れなく全作品を掲載しています。</span></li>
+            <li><a class="ext" href="https://www.instagram.com/kotone_sparkle_verse/" target="_blank" rel="noopener">Instagram｜詩作アカウント</a><span class="m">視覚的に画像で詩を見たい方はこちら。</span></li>
+            <li><a class="ext" href="https://x.com/k_sparkle_verse" target="_blank" rel="noopener">X｜詩作アカウント</a><span class="m">詩のみをまとめたXアカウントはこちら。</span></li>
+          </ul>
+        </div>
+        <div class="shelf-col">
+          <h3 class="sub-head">エッセイの本棚</h3>
+          <ul><li><a class="ext" href="https://note.com/kotone_zoro/m/md3e06f8e65c5" target="_blank" rel="noopener">note｜エッセイのマガジン</a></li></ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ================= 教える ================= -->
+<main id="view-teaching" data-view="teaching" hidden>
+  <div class="wrap">
+    <section class="page-head" aria-labelledby="teaching-title">
+      <div class="page-title"><h1 id="teaching-title">教える</h1><span class="label">TEACHING</span></div>
+      <div class="prose" style="max-width:38em">
+        <p>約10年間、社会人ミュージカル団体の歌唱指導を行ってきました。わたしがしてきたことは、個人の歌唱技術を鍛えることよりも、コーラスや作品全体の中で、一人ひとりの声がどのように響き、どのように届くかを一緒に考えることです。</p>
+        <p>個別のフィードバックではまず、「今あなたのなかではどんな感じ？」「どこが苦手・不自由に感じてる？」と聞くことから始めます。正解を先に渡すのではなく、その人が感じている不自由さを一緒に解いていき、並走することを大切にしています。</p>
+        <p>わたし自身、歌を愛しているがために、苦しかった時間がたくさんありました。だからこそ、指導の場では、単に上手に歌えること以上に、その人が少しでも自由に歌えるようになり、最高潮に自分をオープンにして、生命力ともいえるほどのエネルギーを放っている姿が見たいのです。</p>
+        <p>普通に生きていたら、歌うことをしなかったら、見ることができなかったであろう表情を見られたとき、指導をしていて一番の幸せを感じます。</p>
+        <p>歌う人みんなが最後に「歌うのが楽しい！」に辿り着いてくれることを願っています。</p>
+      </div>
+    </section>
+    <section class="sec" aria-labelledby="teaching-all" style="padding-top:var(--s-6)">
+      <div class="sec-head"><h2 id="teaching-all">全活動歴（教える）</h2><span class="label">ALL WORKS｜TEACHING</span></div>
+      <p class="sec-lead">歌唱指導として関わった作品です。各作品からフライヤーとクレジットを見られます。すべての活動は<a href="#history">年表</a>にまとめています。</p>
+      <div class="record-cols" data-list="教える"><p class="empty-note">読み込み中…</p></div>
+    </section>
+  </div>
+</main>
+
+<!-- ================= 写真 ================= -->
+<main id="view-photo" data-view="photo" hidden>
+  <div class="wrap">
+    <section class="page-head" aria-labelledby="photo-title">
+      <div class="page-title"><h1 id="photo-title">写真</h1><span class="label">PHOTO</span></div>
+    </section>
+    <section class="sec" aria-labelledby="portrait-title" style="padding-top:var(--s-6)">
+      <div class="sec-head"><h2 id="portrait-title">ポートレート</h2><span class="label">PORTRAIT</span></div>
+      <p class="sec-lead">あなたのまなざしで見つけられ続けるわたしの記録</p>
+      <div class="series" id="series-portrait"><p class="empty-note">読み込み中…</p></div>
+    </section>
+    <section class="sec" aria-labelledby="stage-photo-title">
+      <div class="sec-head"><h2 id="stage-photo-title">舞台写真</h2><span class="label">STAGE</span></div>
+      <p class="sec-lead">役としてのわたしの記録</p>
+      <div class="series" id="series-stage"><p class="empty-note">読み込み中…</p></div>
+    </section>
+  </div>
+</main>
+
+<!-- ================= 年表 ================= -->
+<main id="view-history" data-view="history" hidden>
+  <div class="wrap">
+    <section class="page-head" aria-labelledby="history-title">
+      <div class="page-title"><h1 id="history-title">年表</h1><span class="label">ALL ACTIVITIES</span></div>
+      <p class="sec-lead">演じる・歌う・書く・教えるのすべての活動を年ごとにまとめています。下のボタンで分野を選ぶと、その分野だけに絞り込んで表示できます。各作品からフライヤーとクレジットを見られます。</p>
+      <div class="filter" role="group" aria-label="分野で絞り込む">
+        <button type="button" data-f="" aria-pressed="true">すべて</button>
+        <button type="button" data-f="演じる" aria-pressed="false">演じる</button>
+        <button type="button" data-f="歌う" aria-pressed="false">歌う</button>
+        <button type="button" data-f="書く" aria-pressed="false">書く</button>
+        <button type="button" data-f="教える" aria-pressed="false">教える</button>
+        <span class="count" id="history-count" aria-live="polite"></span>
+      </div>
+    </section>
+    <div class="record" id="history-list" style="margin-top:var(--s-6)"><p class="empty-note">読み込み中…</p></div>
+  </div>
+</main>
+
+<!-- ================= 作品（データから生成） ================= -->
+<main id="view-work" data-view="work" hidden><div class="wrap" id="work-root"></div></main>
+<!-- ================= 写真シリーズ（データから生成） ================= -->
+<main id="view-set" data-view="set" hidden><div class="wrap" id="set-root"></div></main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span class="who">神崎琴音</span>
+    <ul>
+      <li><a href="https://x.com/kotone_zoro" target="_blank" rel="noopener">X</a></li>
+      <li><a href="https://www.instagram.com/kotone_zoro/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://note.com/kotone_zoro" target="_blank" rel="noopener">note</a></li>
+      <li><a href="https://youtube.com/@kotone_zoro?si=tOYvj3Agtn5PzTfj" target="_blank" rel="noopener">YouTube</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var NAMES = {news:"NEWS",top:"トップ",acting:"演じる",singing:"歌う",writing:"書く",teaching:"教える",photo:"写真",history:"年表"};
+  var ACTS = ["演じる","歌う","書く","教える"];
+  // 表示名の調整（ご指定の表記）
+  var TITLE_OVERRIDE = {"w-rasen":"特別な女の子であるための螺旋階段"};
+  // Notionにない追加映像
+  var EXTRA = {
+    "w-29d7417d": [{t:"h",h:"PERFORMANCE"},{t:"yt",id:"Qpv2_On0U7o",cap:"モノローグ「アンドロイド107」",url:"https://www.youtube.com/watch?v=Qpv2_On0U7o&list=PLvAwfcY7m0ngfqe7BhOHueQHgbyHBcQBA&index=3"}]
+  };
+  // 作品と舞台写真シリーズの対応
+  var STAGE_LINK = {"w-bb31935a":"p-709aca27","w-e2fea145":"p-148aad30","w-42nd":"p-038a6c3e","w-gene":"p-d3c9016f"};
+  var SET_TO_WORK = {}; Object.keys(STAGE_LINK).forEach(function(k){ SET_TO_WORK[STAGE_LINK[k]] = k; });
+  // 写真シリーズの代表画像（指定がなければ1枚目）
+  var COVER = {"p-6450625b":"img/pt-2020-komura.jpg", "p-148aad30":"img/n/3998bad673ef.jpg", "p-d3c9016f":"img/n/3335ab5f58e3.jpg", "p-038a6c3e":"img/n/183c6adf31f7.jpg"};
+  // 写真シリーズに添える説明
+  var SET_NOTE = {
+    "p-6450625b": '<div class="prose base"><p>写真家のコムラマイさんが書いたヌードフォトの記事が、とてもリスペクトのある素敵なものだったので、わたしも自分の姿を残したいと思いました。</p>' +
+      '<ul class="links"><li><a class="ext" href="https://shinanai.com/comura/" target="_blank" rel="noopener">ヌード写真を撮る｜冷凍都市でも死なない</a></li></ul></div>'
+  };
+  // 本文にも同じ画像があるフライヤー（右の欄では表示しない）
+  var DUP_FLYERS = ["caf8fe4a740f","4dd17217a16c","d35e65622824","4e360e495429","fde42c77386f","6474b3ab4c88","75944e32adff","3a8e67257ebe","4d8d9d088eca","03c74205e260","6b8eefaeaa26","9168dd341dec","2051cfccbd04","4c3440530244","d7467c93b8e6","8f6762a797ba","7cc13e8c62df","4d2c2bb8755e","764963c57d25"];
+  function isDupFlyer(f){ return DUP_FLYERS.some(function(k){ return f.indexOf(k) >= 0; }); }
+  // 年表に載せる、全作品アーカイブ外の活動（書くページの該当箇所へ）
+  var OUTSIDE = [
+    {year:2026, sort:"2026-03-16", title:"たましいのコペルニクス的転回点から見る景色", meta:"桜田実和さんの26歳記念ZINEにエッセイを寄稿", acts:["書く"], href:"#writing"},
+    {year:2018, sort:"2018-01-01", title:"自分との約束を思い出すとき", meta:"She is「Dear コンプレックス」VOICE公募企画にて紹介", acts:["書く"], href:"#writing"},
+    {year:2015, sort:"2015-11-01", title:"のがれの町 インタビュー", meta:"学生キャストとして参加した際のインタビュー記事", acts:["書く"], href:"#writing"}
+  ];
+
+  var works = [], bySlug = {}, photos = null, sets = {};
+  // サイト内の閲覧履歴（埋め込み表示ではブラウザの戻るが効かないことがあるため）
+  var trail = [], goingBack = false;
+  function backButton(fallback){
+    return '<button type="button" class="back-btn" data-back="' + fallback + '">← 戻る</button>';
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest(".back-btn");
+    if (!b) return;
+    e.preventDefault();
+    if (trail.length > 1) { trail.pop(); goingBack = true; location.hash = trail[trail.length - 1]; }
+    else { location.hash = b.dataset.back; }
+  });
+  var last = null, first = true, filterAct = "";
+
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function plain(h){ var d = document.createElement("div"); d.innerHTML = h || ""; return d.textContent.trim(); }
+  function bare(w){ return TITLE_OVERRIDE[w.slug] || w.title; }
+  function listTitle(w){
+    var t = bare(w);
+    if (/[「『]/.test(t) || /^[#第\[]/.test(t)) return t;
+    var g = w.genre || "";
+    var pre = ["自主企画","一人芝居","ミュージカル","ライブ"].filter(function(x){ return g.indexOf(x) >= 0; })[0] || "";
+    return pre + "『" + t + "』";
+  }
+  function listMeta(w){ return [w.org, w.role].filter(Boolean).join("｜"); }
+  function chips(acts){ return acts.map(function(a){ return '<span class="chip">' + esc(a) + "</span>"; }).join(""); }
+
+  function groupByYear(items){
+    var map = {}, years = [];
+    items.forEach(function(it){ if (!map[it.year]) { map[it.year] = []; years.push(it.year); } map[it.year].push(it); });
+    years.sort(function(a,b){ return b - a; });
+    return years.map(function(y){ return {year:y, items:map[y]}; });
+  }
+  function yearGroupHTML(g, withTags){
+    return '<div class="yr-group"><span class="y">' + g.year + '</span><ul>' + g.items.map(function(it){
+      var t = it.href ? '<a class="t" href="' + it.href + '">' + esc(it.title) + "</a>" : '<span class="t">' + esc(it.title) + "</span>";
+      return "<li>" + t + (it.meta ? '<span class="m">' + esc(it.meta) + "</span>" : "") + (withTags ? '<span class="tags">' + chips(it.acts) + "</span>" : "") + "</li>";
+    }).join("") + "</ul></div>";
+  }
+  function asItem(w){ return {year:w.year, sort:w.sort, title:listTitle(w), meta:listMeta(w), acts:ACTS.filter(function(a){ return w.acts.indexOf(a) >= 0; }), href:"#" + w.slug}; }
+
+  function renderLists(){
+    document.querySelectorAll("[data-list]").forEach(function(box){
+      var act = box.dataset.list;
+      var groups = groupByYear(works.filter(function(w){ return w.acts.indexOf(act) >= 0; }).map(asItem));
+      // 2段に分ける（件数がほぼ半分になる位置で）
+      var total = groups.reduce(function(n,g){ return n + g.items.length; }, 0), acc = 0, cut = groups.length;
+      for (var i = 0; i < groups.length; i++){ acc += groups[i].items.length; if (acc >= total / 2) { cut = i + 1; break; } }
+      box.innerHTML = '<div class="record">' + groups.slice(0,cut).map(function(g){ return yearGroupHTML(g,false); }).join("") + '</div><div class="record">' + groups.slice(cut).map(function(g){ return yearGroupHTML(g,false); }).join("") + "</div>";
+    });
+  }
+  function renderHistory(){
+    var items = works.map(asItem).concat(OUTSIDE);
+    if (filterAct) items = items.filter(function(it){ return it.acts.indexOf(filterAct) >= 0; });
+    items.sort(function(a,b){ return a.sort < b.sort ? 1 : -1; });
+    document.getElementById("history-list").innerHTML = groupByYear(items).map(function(g){ return yearGroupHTML(g,true); }).join("");
+    document.getElementById("history-count").textContent = (filterAct ? filterAct + "：" : "すべて：") + items.length + "件";
+    document.querySelectorAll(".filter button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.f === filterAct ? "true" : "false"); });
+  }
+  document.querySelectorAll(".filter button").forEach(function(b){
+    b.addEventListener("click", function(){ filterAct = b.dataset.f; renderHistory(); });
+  });
+
+  function videoCard(b){
+    var url = b.url || ("https://www.youtube.com/watch?v=" + b.id);
+    return '<a class="video" href="' + esc(url) + '" target="_blank" rel="noopener"><span class="thumb"><img src="img/yt/' + esc(b.id) + '.jpg" alt="" loading="lazy"></span>' +
+      (b.cap ? '<span class="t">' + b.cap + "</span>" : "") + '<span class="go">YouTubeで見る ↗</span></a>';
+  }
+  function renderBlocks(blocks, title){
+    var html = "", gal = [], vids = [], list = [];
+    function flush(){
+      if (gal.length) { html += '<div class="gallery">' + gal.map(function(g){ return '<figure><img src="' + esc(g.f) + '" alt="' + esc(title) + 'の記録" loading="lazy">' + (g.cap ? '<figcaption class="cap">' + g.cap + "</figcaption>" : "") + "</figure>"; }).join("") + "</div>"; gal = []; }
+      if (vids.length) { html += '<div class="videos">' + vids.map(videoCard).join("") + "</div>"; vids = []; }
+      if (list.length) { html += '<ul class="bul">' + list.map(function(h){ return "<li>" + h + "</li>"; }).join("") + "</ul>"; list = []; }
+    }
+    blocks.forEach(function(b){
+      if (b.t !== "img") { if (gal.length) flush(); }
+      if (b.t !== "yt") { if (vids.length) flush(); }
+      if (b.t !== "li") { if (list.length) flush(); }
+      var h = (b.h || "").replace(/^(<br>)+/, "");
+      switch (b.t) {
+        case "h":  if (plain(h)) html += "<h2>" + h + "</h2>"; break;
+        case "h3": if (plain(h)) html += "<h3>" + h + "</h3>"; break;
+        case "p":  if (plain(h)) html += "<p>" + h + "</p>"; break;
+        case "q":  if (plain(h)) html += "<blockquote>" + h + "</blockquote>"; break;
+        case "li": list.push(h); break;
+        case "img": gal.push(b); break;
+        case "yt": vids.push(b); break;
+        case "link": html += '<p><a class="ext" href="' + esc(b.u) + '" target="_blank" rel="noopener">' + h + "</a></p>"; break;
+      }
+    });
+    flush();
+    return html;
+  }
+  // 「CREDITS」が公演情報（右の欄）の繰り返しだけなら、見出しごと省く
+  function dropRedundantCredits(blocks, w){
+    var norm = function(s){ return String(s || "").replace(/[’‘]/g,"'").replace(/\s+/g,"").trim(); };
+    var known = [w.date, w.org, w.role, w.venue, w.dir, w.credit, w.genre].map(norm).join("\n");
+    var out = [];
+    for (var i = 0; i < blocks.length; i++){
+      var b = blocks[i];
+      if (b.t === "h" && /^CREDITS$/i.test(plain(b.h)) && blocks[i+1] && blocks[i+1].t === "p" && (!blocks[i+2] || blocks[i+2].t === "h")) {
+        var segs = plain(blocks[i+1].h).split("｜").map(function(s){ return s.trim(); }).filter(Boolean);
+        var covered = segs.every(function(s){
+          if (/^\d{4}年\d{1,2}月\d{1,2}日(\s*(→|〜)\s*(\d{4}年)?\d{1,2}月\d{1,2}日)?$/.test(s)) return true;
+          var v = norm(s.replace(/^演出[：:]/, ""));
+          return v && known.indexOf(v) >= 0;
+        });
+        if (covered) { i++; continue; }
+      }
+      out.push(b);
+    }
+    return out;
+  }
+  function renderWork(slug){
+    var w = bySlug[slug];
+    var root = document.getElementById("work-root");
+    if (!w) { root.innerHTML = '<section class="page-head"><p class="empty-note">作品が見つかりませんでした。<a href="#history">年表</a>から選んでください。</p></section>'; return "作品"; }
+    var t = bare(w);
+    var back = last || (w.acts[0] === "演じる" ? "acting" : w.acts[0] === "歌う" ? "singing" : w.acts[0] === "書く" ? "writing" : w.acts[0] === "教える" ? "teaching" : "history");
+    var meta = [["公開・出演日",w.date],["団体・企画",w.org],["役名・担当",w.role],["会場",w.venue],["演出",w.dir],["名義",w.credit],["ジャンル",w.genre],["初出",w.first],["形式",w.form],["備考",w.memo]]
+      .filter(function(r){ return r[1]; }).map(function(r){ return "<dt>" + r[0] + "</dt><dd>" + esc(r[1]).replace(/\n/g,"<br>") + "</dd>"; }).join("");
+    // 本文に同じリンクがある公式・参考URLは載せない
+    var bodyLinks = JSON.stringify(w.blocks || []);
+    var normU = function(u){ return String(u).replace(/^https?:\/\//,"").replace(/\/$/,""); };
+    var ytInBody = function(u){ var m = String(u).match(/(?:youtu\.be\/|v=)([A-Za-z0-9_-]{11})/); return m && (w.blocks || []).some(function(b){ return b.t === "yt" && b.id === m[1]; }); };
+    [w.url, w.url2].filter(Boolean).filter(function(u){ return bodyLinks.indexOf(normU(u)) < 0 && bodyLinks.indexOf(normU(u).replace(/&/g,"&amp;")) < 0 && !ytInBody(u); }).forEach(function(u){ meta += '<dt>公式・参考URL</dt><dd><a class="ext" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\//,"").replace(/\/$/,"")) + "</a></dd>"; });
+    var blocks = dropRedundantCredits(w.blocks || [], w).concat(EXTRA[slug] || []);
+    var body = renderBlocks(blocks, t);
+    var setSlug = STAGE_LINK[slug];
+    if (setSlug && sets[setSlug] && slug !== "w-gene" && slug !== "w-42nd") {
+      var st = sets[setSlug];
+      body += "<h2>STAGE PHOTO｜舞台写真</h2>" + '<div class="gallery">' + st.images.slice(0,6).map(function(f){ return '<figure><img src="' + esc(f) + '" alt="' + esc(t) + 'の舞台写真" loading="lazy"></figure>'; }).join("") + "</div>" +
+        '<p><a href="#' + setSlug + '">舞台写真をすべて見る（' + st.images.length + "枚） →</a></p>";
+    }
+    // 本文に写真や映像がある作品は、フライヤーを右の欄に。公演情報とフライヤーだけの作品は、本文の位置に置く
+    var richBody = body.indexOf("<img") >= 0 || body.indexOf('class="video"') >= 0 || !!w.asideFlyers;
+    var flyerList = (w.flyers || []).filter(function(f){ return !(richBody && !w.asideFlyers && isDupFlyer(f)); });
+    var flyerImgs = flyerList.map(function(f){ return '<figure><img src="' + esc(f) + '" alt="' + esc(t) + 'のフライヤー" loading="lazy"></figure>'; }).join("");
+    var flyers = "";
+    if (richBody) {
+      flyers = flyerImgs ? '<div class="flyers">' + flyerList.map(function(f){ return '<img src="' + esc(f) + '" alt="' + esc(t) + 'のフライヤー" loading="lazy">'; }).join("") + "</div>" : "";
+    } else if (flyerImgs) {
+      body = '<h2>FLYER</h2><div class="gallery">' + flyerImgs + "</div>" + body;
+    } else if (!plain(body)) {
+      body = '<p class="empty-note">この作品の記録は、公演情報のみです。</p>';
+    }
+    root.innerHTML =
+      '<section class="page-head" style="gap:var(--s-4)">' +
+        '<div class="crumb">' + backButton(back) + '<a href="#' + back + '">' + NAMES[back] + "</a><span>作品</span><span>" + chips(w.acts) + "</span></div>" +
+        '<div class="page-title' + (t.length > 14 ? " long" : "") + '"><h1>' + esc(t) + '</h1><span class="label">' + w.year + "</span></div>" +
+      "</section>" +
+      '<div class="work-body"><div class="work-main">' + body + '</div><aside class="work-aside"><dl class="meta">' + meta + "</dl>" +
+      (w.book ? '<div><p class="label" style="margin-bottom:var(--s-2)">書籍情報</p><dl class="meta">' + w.book.map(function(r){ return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl></div>" : "") +
+      flyers + "</aside></div>";
+    return t;
+  }
+  function setInfo(it){
+    var texts = it.texts.map(function(h){ return plain(String(h).replace(/<br\s*\/?>/gi, "\n")); }).join("\n").split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+    var year = texts.filter(function(s){ return /^\d{4}$/.test(s); })[0] || "";
+    var rest = texts.filter(function(s){ return !/^\d{4}$/.test(s); }).join(" ");
+    return {year:year, text:rest, title:plain(it.title).trim()};
+  }
+  function renderPhotoIndex(){
+    function cards(list, kind){
+      return list.map(function(it){
+        var info = setInfo(it), cover = COVER[it.slug] || it.images[0];
+        var head = kind === "stage" ? "<b>" + esc(info.title) + "</b>　" + esc(info.year) + "<br>" + esc(info.text) : "<b>" + esc(info.text) + "</b>　" + esc(info.year) + "<br>" + esc(info.title);
+        return '<a href="#' + it.slug + '"><span class="img"><img src="' + esc(cover) + '" alt="' + esc(kind === "stage" ? info.title : info.text) + '" loading="lazy"></span><span class="cap">' + head + '</span><span class="n">' + it.images.length + "枚 →</span></a>";
+      }).join("");
+    }
+    document.getElementById("series-portrait").innerHTML = cards(photos.portrait.items, "portrait");
+    document.getElementById("series-stage").innerHTML = cards(photos.stage.items, "stage");
+  }
+  function renderSet(slug){
+    var it = sets[slug], root = document.getElementById("set-root");
+    if (!it) { root.innerHTML = '<section class="page-head"><p class="empty-note">写真が見つかりませんでした。<a href="#photo">写真</a>から選んでください。</p></section>'; return "写真"; }
+    var info = setInfo(it), isStage = it.kind === "stage";
+    var h1 = isStage ? info.title : info.text;
+    var sub = isStage ? info.year + "　" + info.text : info.year + "　" + info.title;
+    var work = SET_TO_WORK[slug];
+    root.innerHTML =
+      '<section class="page-head" style="gap:var(--s-4)"><div class="crumb">' + backButton("photo") + '<a href="#photo">写真</a><span>' + (isStage ? "舞台写真" : "ポートレート") + "</span></div>" +
+      '<div class="page-title' + (h1.length > 14 ? " long" : "") + '"><h1>' + esc(h1) + '</h1><span class="label">' + esc(sub) + "</span></div>" +
+      (work && bySlug[work] ? '<ul class="links"><li><a href="#' + work + '">作品ページを見る →</a></li></ul>' : "") +
+      (SET_NOTE[slug] || "") + "</section>" +
+      '<section class="sec" style="padding-top:var(--s-6)"><div class="sec-head"><h2>' + (isStage ? "舞台写真一覧" : "写真一覧") + '</h2><span class="label">' + it.images.length + ' PHOTOS</span></div>' +
+      '<div class="photo-gallery">' + it.images.map(function(f){ return '<img src="' + esc(f) + '" alt="' + esc(h1) + '" loading="lazy">'; }).join("") + "</div>" +
+      '<p style="margin-top:var(--s-5)"><a class="back-btn-link" href="#photo">← 写真ページへ戻る</a></p></section>';
+    return h1;
+  }
+
+  function show(){
+    var v = location.hash.slice(1), title;
+    var view = v;
+    if (v.indexOf("w-") === 0) view = "work";
+    else if (v.indexOf("p-") === 0) view = "set";
+    var target = document.querySelector('main[data-view="' + view + '"]');
+    if (!target || view === "") { target = document.getElementById("view-top"); view = v = "top"; }
+    document.querySelectorAll("main[data-view]").forEach(function(m){ m.hidden = (m !== target); });
+    if (view === "work") title = works.length ? renderWork(v) : "作品";
+    else if (view === "set") title = photos ? renderSet(v) : "写真";
+    else { last = view; title = NAMES[view]; }
+    if (goingBack) { goingBack = false; }
+    else if (trail.length > 1 && trail[trail.length - 2] === v) { trail.pop(); }
+    else if (trail[trail.length - 1] !== v) { trail.push(v); if (trail.length > 50) trail.shift(); }
+    var navKey = view === "work" ? last : view === "set" ? "photo" : view;
+    document.querySelectorAll("[data-nav]").forEach(function(a){ if (a.dataset.nav === navKey) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+    document.title = view === "top" ? "神崎琴音 KANZAKI KOTONE" : title + "｜神崎琴音";
+    if (!first) window.scrollTo(0,0);
+    first = false;
+  }
+  // ジャンルのページ（演じる・歌う・書く・教える・写真・年表）の見出しの上に戻るボタン
+  ["news","acting","singing","writing","teaching","photo","history"].forEach(function(id){
+    var head = document.querySelector('#view-' + id + ' .page-head');
+    if (head) head.insertAdjacentHTML("afterbegin", '<div class="crumb">' + backButton("top") + "</div>");
+  });
+  window.addEventListener("hashchange", show);
+  show();
+
+  Promise.all([fetch("data/works.json").then(function(r){ return r.json(); }), fetch("data/photos.json").then(function(r){ return r.json(); })])
+    .then(function(res){
+      // 分野は常に 演じる・歌う・書く・教える の順に揃える
+      works = res[0]; works.forEach(function(w){ var a = w.acts || []; w.acts = ACTS.filter(function(x){ return a.indexOf(x) >= 0; }); bySlug[w.slug] = w; });
+      // 個別の調整（ご指定）
+      if (bySlug["w-bungei"]) bySlug["w-bungei"].flyers = [];
+      var ikizu = bySlug["w-ikizu"];
+      if (ikizu) { // 本文のフライヤーを右の欄へ
+        var ikFlyer = "img/n/8e9f7e7a8b37.jpg";
+        ikizu.blocks = ikizu.blocks.filter(function(b){ return !(b.t === "img" && b.f === ikFlyer); });
+        ikizu.flyers = [ikFlyer]; ikizu.asideFlyers = true;
+      }
+      var iine = bySlug["w-iine"];
+      if (iine) {
+        iine.blocks = iine.blocks.filter(function(b){ return b.t !== "img"; }); iine.asideFlyers = true;
+        var xLink = {t:"p", h:'<a class="ext" href="https://x.com/search?q=%23%E3%81%84%E3%81%84%E3%81%AD%E3%81%97%E3%81%A6%E3%81%8F%E3%82%8C%E3%81%9F%E4%BA%BA%E3%81%8C%E3%82%82%E3%81%97%E8%A9%A9%E3%81%A0%E3%81%A3%E3%81%9F%E3%81%A8%E3%81%97%E3%81%9F%E3%81%A8%E3%81%8D%E3%81%AE%E6%9C%80%E5%88%9D%E3%81%AE%E4%B8%80%E6%96%87%E3%82%92%E8%80%83%E3%81%88%E3%82%8B&amp;src=typed_query" target="_blank" rel="noopener">▶Xでハッシュタグの投稿を見る</a>'};
+        var ni = -1; iine.blocks.forEach(function(b,i){ if (b.h && b.h.indexOf("note.com") >= 0) ni = i; });
+        if (ni >= 0) iine.blocks.splice(ni + 1, 0, xLink); else iine.blocks.push(xLink);
+      }
+      var prev = bySlug["w-previous"];
+      if (prev) prev.blocks.forEach(function(b){ if (b.t === "yt" && b.id === "mUOpG7SzH78") b.cap = "Musical PreviousDay 442cast M6「どうして私だけ」"; });
+      var sanpo = bySlug["w-sanpo"];
+      if (sanpo) { // Amazonは紙の本（本文のリンク）だけを残す
+        if (/B09VWYLXXL/.test(sanpo.url)) sanpo.url = ""; if (/B09VWYLXXL/.test(sanpo.url2)) sanpo.url2 = "";
+        // 目次（Amazon 紙の本の商品ページより）
+        var toc = ["女性性、少女性、生まれ変わっても女の子","5年前に住んでいた街","春の詩","#いいねしてくれた人がもし詩だったとしたときの最初の一文を考える（1）","彼氏がいたから友達ができなかったのか","特別な女の子であるための螺旋階段","初夏のエクレア","自分との約束を思い出すとき","眠り姫","#いいねしてくれた人がもし詩だったとしたときの最初の一文を考える（2）","服についてきみは大丈夫だと言われたこと","ただの散歩のつもりだったの","特別に悲しい気持ちの日に、疲れるまで歌った後、ジャズ喫茶で私に似た女の子を眺め、恋人の家へ向かう","一番好きだったベランダ","#いいねしてくれた人がもし詩だったとしたときの最初の一文を考える（3）","絵と私について（または好き嫌いの許可について）","かなしみの発露","流動体の詩","アクセサリーをつけない日の詩","十代のほとんどの悩みを共にした幼馴染への祝福","#いいねしてくれた人がもし詩だったとしたときの最初の一文を考える（4）","小学時代の中二病、全能感はいつからなかったか、損なわれたという感情","グレープフルーツの詩","セックスフレンドがいた 前編","聖地を巡礼する","語彙はほしいよ、いつだって。","#いいねしてくれた人がもし詩だったとしたときの最初の一文を考える（5）","要約できなかった2020年","セックスフレンドがいた 休憩編","セックスフレンドがいた 後編-1","愛の詩","セックスフレンドがいた 後編-2","フェルメール《青衣の女》はなぜ美しいか","あとがきに代えて―世界のすべてを愛したかった"];
+        sanpo.book = [
+          ["内容紹介","神崎琴音の永遠の少女性を瑞々しく表現した、初の散文詩・エッセイ集。愛、情緒、インターネットを回遊しながら紡がれた珠玉の32編に加え、早稲田大学文学部卒業論文「フェルメール《青衣の女》はなぜ美しいか」収録。"],
+          ["著者","神崎琴音"], ["形式","ペーパーバック"], ["発売日","2022年3月20日"], ["ページ数","130ページ"], ["出版社","Independently published"], ["ISBN-13","979-8434863520"]
+        ];
+        sanpo.blocks = sanpo.blocks.concat([{t:"h", h:"CONTENTS｜目次"}], toc.map(function(s){ return {t:"li", h:esc(s)}; }));
+      }
+      var gene = bySlug["w-gene"];
+      if (gene) {
+        var gFlyers = ["img/n/13955573a90d.jpg","img/n/63c54363b459.jpg"];
+        gene.blocks = gene.blocks.filter(function(b){ return !(b.t === "img" && gFlyers.indexOf(b.f) >= 0); });
+        var at = -1; gene.blocks.forEach(function(b,i){ if (b.f === "img/n/03158f0f2b59.jpg") at = i; });
+        if (at >= 0) gene.blocks.splice(at + 1, 0, {t:"img", f:"img/n/92c98ccb6993.jpg"});
+        gene.flyers = gFlyers;
+      }
+      photos = res[1];
+      photos.portrait.items.forEach(function(it){ it.kind = "portrait"; sets[it.slug] = it; });
+      photos.stage.items.forEach(function(it){ it.kind = "stage"; sets[it.slug] = it; });
+      // 34丁目の奇跡：追加の舞台写真
+      if (sets["p-148aad30"]) sets["p-148aad30"].images = sets["p-148aad30"].images.concat(["img/add/34th-1.webp","img/add/34th-2.webp"]);
+      // ジーン：写真ページにも作品ページのPERFORMANCE欄と同じ5枚を載せる
+      if (sets["p-d3c9016f"] && gene) {
+        var perf = [], inPerf = false;
+        gene.blocks.forEach(function(b){ if (b.t === "h3") inPerf = /PERFORMANCE/i.test(plain(b.h)); else if (b.t === "h") inPerf = false; else if (inPerf && b.t === "img") perf.push(b.f); });
+        if (perf.length) sets["p-d3c9016f"].images = perf;
+      }
+      // 42nd Street：GALLERY欄の末尾に舞台写真ページへのリンク
+      var s42 = bySlug["w-42nd"], set42 = sets["p-038a6c3e"];
+      if (s42 && set42) {
+        var ci = -1; s42.blocks.forEach(function(b,i){ if (ci < 0 && b.t === "h" && /CREDITS/i.test(plain(b.h))) ci = i; });
+        var linkBlock = {t:"p", h:'<a href="#p-038a6c3e">舞台写真をすべて見る（' + set42.images.length + "枚） →</a>"};
+        if (ci >= 0) s42.blocks.splice(ci, 0, linkBlock); else s42.blocks.push(linkBlock);
+      }
+      renderLists(); renderHistory(); renderPhotoIndex();
+      var v = location.hash.slice(1); if (v.indexOf("w-") === 0 || v.indexOf("p-") === 0) { first = true; show(); }
+    })
+    .catch(function(){
+      document.querySelectorAll(".empty-note").forEach(function(p){ p.textContent = "一覧を読み込めませんでした。ページを再読み込みしてください。"; });
+    });
+})();
+</script>

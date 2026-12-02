@@ -1,0 +1,520 @@
+<title>神崎琴音 デザイン方向性</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&family=Shippori+Mincho+B1:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700&display=swap">
+<style>
+/* Layout: 比較シート。上にタブ、各タブに「方向性の説明＋トップページの実寸モック」。共通コンポーネントを3つのスキン（A琴線／B台本／C定点観測）で着せ替える */
+:root{
+  /* シート自体の色 */
+  --ui-bg:#F3F4F5; --ui-panel:#FFFFFF; --ui-fg:#1D2024; --ui-muted:#626870; --ui-line:#D8DBDF; --ui-focus:#3B5BA5;
+  /* A 琴線 */
+  --a-bg:#F5F6F7; --a-fg:#23272C; --a-muted:#666C74; --a-line:#CDD2D8; --a-accent:#A65F69; --a-soft:#EFE4E5;
+  /* B 台本 */
+  --b-bg:#E9EAE8; --b-fg:#1A1A1A; --b-muted:#5B5E5C; --b-line:#BCBEBB; --b-accent:#2F55A4; --b-soft:#DCE2EE;
+  /* C 定点観測 */
+  --c-bg:#F0F2F0; --c-fg:#1C211E; --c-muted:#5F6762; --c-line:#D0D6D2; --c-accent:#80611F; --c-soft:#E8E2D3;
+
+  /* 共通スケール */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px;
+  --t-xs:11px; --t-sm:13px; --t-base:15px; --t-md:18px; --t-lg:24px; --t-xl:36px; --t-2xl:56px;
+  --lh-body:1.95; --lh-tight:1.3; --measure:34em;
+  --radius:2px;
+
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-mincho-a:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-gothic-a:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-mincho-b:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-sans-c:"IBM Plex Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-mono-c:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ui-bg:#121416; --ui-panel:#1A1D20; --ui-fg:#E5E7E9; --ui-muted:#9AA0A7; --ui-line:#30343A; --ui-focus:#8FA9E0;
+    --a-bg:#16181B; --a-fg:#E6E7E9; --a-muted:#9AA0A7; --a-line:#34383D; --a-accent:#D1959C; --a-soft:#2A2224;
+    --b-bg:#141516; --b-fg:#E4E4E2; --b-muted:#A0A29F; --b-line:#3A3C3D; --b-accent:#8FA9E0; --b-soft:#1E2433;
+    --c-bg:#121513; --c-fg:#E3E6E3; --c-muted:#98A09A; --c-line:#2E3430; --c-accent:#CFAE6A; --c-soft:#2A261C;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ui-bg:#121416; --ui-panel:#1A1D20; --ui-fg:#E5E7E9; --ui-muted:#9AA0A7; --ui-line:#30343A; --ui-focus:#8FA9E0;
+  --a-bg:#16181B; --a-fg:#E6E7E9; --a-muted:#9AA0A7; --a-line:#34383D; --a-accent:#D1959C; --a-soft:#2A2224;
+  --b-bg:#141516; --b-fg:#E4E4E2; --b-muted:#A0A29F; --b-line:#3A3C3D; --b-accent:#8FA9E0; --b-soft:#1E2433;
+  --c-bg:#121513; --c-fg:#E3E6E3; --c-muted:#98A09A; --c-line:#2E3430; --c-accent:#CFAE6A; --c-soft:#2A261C;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--ui-bg);color:var(--ui-fg);font-family:var(--f-ui);font-size:var(--t-base);line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:var(--s-7) var(--s-9)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ui-focus);outline-offset:3px}
+.sheet{max-width:1160px;margin-inline:auto;display:grid;gap:var(--s-6)}
+
+/* シートのヘッダー */
+.sheet-head{display:grid;gap:var(--s-3)}
+.sheet-head .eyebrow{font-size:var(--t-xs);letter-spacing:.18em;color:var(--ui-muted)}
+.sheet-head h1{margin:0;font-size:var(--t-lg);font-weight:700;letter-spacing:.04em;text-wrap:balance}
+.sheet-head p{margin:0;color:var(--ui-muted);max-width:44em;font-size:var(--t-sm)}
+
+.tabs{display:flex;flex-wrap:wrap;gap:var(--s-2);border-bottom:1px solid var(--ui-line);padding-bottom:var(--s-3)}
+.tab{appearance:none;border:1px solid var(--ui-line);background:var(--ui-panel);color:var(--ui-fg);font:inherit;font-size:var(--t-sm);
+  padding:var(--s-2) var(--s-4);border-radius:999px;cursor:pointer;display:inline-flex;gap:var(--s-2);align-items:baseline}
+.tab b{font-weight:700}
+.tab span{color:var(--ui-muted);font-size:var(--t-xs);letter-spacing:.08em}
+.tab[aria-selected="true"]{background:var(--ui-fg);color:var(--ui-bg);border-color:var(--ui-fg)}
+.tab[aria-selected="true"] span{color:var(--ui-bg);opacity:.75}
+
+.panel{display:grid;gap:var(--s-5)}
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-6);align-items:start}
+.brief h2{margin:0 0 var(--s-2);font-size:var(--t-md);font-weight:700}
+.brief p{margin:0;font-size:var(--t-sm);color:var(--ui-muted);line-height:1.9}
+.brief dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:var(--s-2) var(--s-4);font-size:var(--t-sm)}
+.brief dt{color:var(--ui-muted)}
+.brief dd{margin:0}
+
+.mock{border:1px solid var(--ui-line);border-radius:6px;overflow:hidden;background:var(--ui-panel)}
+.mock-bar{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-2) var(--s-4);border-bottom:1px solid var(--ui-line);font-size:var(--t-xs);color:var(--ui-muted);letter-spacing:.06em}
+.mock-bar i{width:8px;height:8px;border-radius:50%;background:var(--ui-line);display:inline-block}
+.mock-bar em{font-style:normal;margin-left:var(--s-2)}
+
+/* ===== 共通コンポーネント（スキンは .dir-* の変数で切り替え） ===== */
+.dir-a{--bg:var(--a-bg);--fg:var(--a-fg);--muted:var(--a-muted);--line:var(--a-line);--accent:var(--a-accent);--soft:var(--a-soft);
+  --f-display:var(--f-mincho-a);--f-body:var(--f-gothic-a);--f-label:var(--f-gothic-a);--f-num:var(--f-gothic-a)}
+.dir-b{--bg:var(--b-bg);--fg:var(--b-fg);--muted:var(--b-muted);--line:var(--b-line);--accent:var(--b-accent);--soft:var(--b-soft);
+  --f-display:var(--f-mincho-b);--f-body:var(--f-mincho-b);--f-label:var(--f-gothic-a);--f-num:var(--f-mincho-b)}
+.dir-c{--bg:var(--c-bg);--fg:var(--c-fg);--muted:var(--c-muted);--line:var(--c-line);--accent:var(--c-accent);--soft:var(--c-soft);
+  --f-display:var(--f-sans-c);--f-body:var(--f-sans-c);--f-label:var(--f-mono-c);--f-num:var(--f-mono-c)}
+
+.site{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:var(--t-base);line-height:var(--lh-body)}
+.site p{margin:0}
+.site-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s-3) var(--s-5);padding:var(--s-4) var(--s-6);border-bottom:1px solid var(--line)}
+.site-nav .brand{font-family:var(--f-display);font-size:var(--t-base);letter-spacing:.08em}
+.site-nav ul{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);margin:0;padding:0;list-style:none;font-size:var(--t-sm)}
+.site-nav a{text-decoration:none}
+.site-nav a:hover{color:var(--accent)}
+.label{font-family:var(--f-label);font-size:var(--t-xs);letter-spacing:.2em;color:var(--muted);text-transform:uppercase;line-height:1.4}
+.sec-head{display:flex;align-items:baseline;gap:var(--s-3);flex-wrap:wrap}
+.sec-head h3{margin:0;font-family:var(--f-display);font-size:var(--t-lg);font-weight:400;letter-spacing:.06em;line-height:var(--lh-tight)}
+
+.works{list-style:none;margin:0;padding:0}
+.work{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:var(--s-4);padding:var(--s-3) 0;border-top:1px solid var(--line)}
+.work:last-child{border-bottom:1px solid var(--line)}
+.work .y{font-family:var(--f-num);font-variant-numeric:tabular-nums;color:var(--muted);font-size:var(--t-sm);line-height:1.9}
+.work .t{font-size:var(--t-base);line-height:1.7}
+.work .m{font-size:var(--t-sm);color:var(--muted);line-height:1.7}
+
+.sample{border:1px solid var(--line);border-radius:var(--radius);display:grid;grid-template-rows:auto 1fr;overflow:hidden;background:var(--bg)}
+.sample .frame{aspect-ratio:16/9;max-width:100%;background:var(--soft);display:grid;place-items:center;color:var(--muted);font-size:var(--t-xs);letter-spacing:.1em}
+.sample .frame svg{width:36px;height:36px}
+.sample .body{padding:var(--s-3) var(--s-4) var(--s-4);display:grid;gap:var(--s-1)}
+.sample .t{font-family:var(--f-display);font-size:var(--t-md);line-height:var(--lh-tight)}
+.sample .m{font-size:var(--t-sm);color:var(--muted);line-height:1.7}
+.sample .state{font-size:var(--t-xs);color:var(--muted);letter-spacing:.06em;margin-top:var(--s-2)}
+
+.linkrow{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);font-size:var(--t-sm);list-style:none;margin:0;padding:0}
+.linkrow a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+.linkrow a:hover{border-color:var(--accent);color:var(--accent)}
+.pending{display:inline-block;font-size:var(--t-xs);letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);padding:0 var(--s-2);border-radius:var(--radius);line-height:1.8}
+.chip{display:inline-block;font-size:var(--t-xs);line-height:1.7;padding:0 var(--s-2);border-radius:var(--radius);background:var(--soft);color:var(--fg);letter-spacing:.04em}
+
+/* ===== A 琴線 ===== */
+.a-hero{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s-7);padding:var(--s-8) var(--s-6) var(--s-7);isolation:isolate}
+.a-strings{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(to right,transparent 0,transparent calc(100%/13 - 1px),var(--line) calc(100%/13 - 1px),var(--line) calc(100%/13))}
+.a-strings::after{content:"";position:absolute;top:0;bottom:0;left:calc(100%/13*2 - 1px);width:1px;background:var(--accent)}
+.a-text{display:grid;align-content:end;gap:var(--s-5);background:linear-gradient(to right,var(--bg) 70%,transparent);padding-block:var(--s-4)}
+.a-name{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(40px,5.6vw,var(--t-2xl));letter-spacing:.1em;line-height:1.15}
+.a-tag{font-family:var(--f-display);font-size:var(--t-md);letter-spacing:.06em}
+.a-tag .koto{color:var(--accent)}
+.a-roles{font-size:var(--t-sm);color:var(--muted);max-width:22em}
+.a-photo{width:100%;max-width:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% 35%;display:block}
+.a-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.a-field{padding:var(--s-5) var(--s-5) var(--s-6);display:grid;gap:var(--s-2);align-content:start;border-right:1px solid var(--line)}
+.a-field:last-child{border-right:0}
+.a-field h4{margin:0;font-family:var(--f-display);font-weight:400;font-size:var(--t-lg);letter-spacing:.08em;line-height:var(--lh-tight)}
+.a-field p{font-size:var(--t-sm);line-height:1.9}
+.a-works{padding:var(--s-7) var(--s-6);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--s-6);border-top:1px solid var(--line)}
+
+/* ===== B 台本 ===== */
+.b-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-7);padding:var(--s-8) var(--s-7) var(--s-7)}
+.b-title{writing-mode:vertical-rl;display:flex;gap:var(--s-4);align-items:flex-start;justify-self:end;order:2}
+.b-title h2{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(44px,6vw,64px);letter-spacing:.24em;line-height:1}
+.b-title .tag{font-family:var(--f-display);font-size:var(--t-md);letter-spacing:.14em;line-height:1.6}
+.b-title .label{letter-spacing:.3em}
+.b-main{display:grid;gap:var(--s-7);order:1;min-width:0}
+.b-lead{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:var(--s-6);align-items:end}
+.b-lead p{font-size:var(--t-md);line-height:2.2;max-width:var(--measure)}
+.b-photo{width:100%;max-width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 55%;display:block;filter:grayscale(.35)}
+.pencil{position:relative;white-space:nowrap}
+.pencil svg{position:absolute;left:-14%;top:-30%;width:128%;height:160%;overflow:visible;pointer-events:none}
+.pencil svg path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}
+.b-note{font-family:var(--f-label);font-size:var(--t-xs);color:var(--accent);letter-spacing:.1em;margin-top:var(--s-2)}
+.b-cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--s-7)}
+.cast{list-style:none;margin:var(--s-4) 0 0;padding:0;display:grid;gap:var(--s-3)}
+.cast li{display:flex;align-items:baseline;gap:var(--s-2);font-size:var(--t-base);line-height:1.6}
+.cast .yr{font-variant-numeric:tabular-nums;color:var(--muted);font-size:var(--t-sm);width:3em;flex:none}
+.cast .lead{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-4px);min-width:var(--s-5)}
+.cast .role{flex:none;font-size:var(--t-sm)}
+.prog{list-style:none;margin:var(--s-4) 0 0;padding:0;border-top:1px solid var(--fg)}
+.prog li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-3);padding:var(--s-3) 0;border-bottom:1px solid var(--line)}
+.prog .n{font-family:var(--f-display);font-size:var(--t-md);letter-spacing:.1em}
+.prog .n .label{margin-left:var(--s-2)}
+
+/* ===== C 定点観測 ===== */
+.c-photo{width:100%;max-width:100%;aspect-ratio:16/7;object-fit:cover;object-position:40% 22%;display:block}
+.c-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-6);padding:var(--s-6) var(--s-6) var(--s-7);border-bottom:1px solid var(--line)}
+.c-name{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(32px,4.4vw,44px);letter-spacing:.02em;line-height:1.15}
+.c-name .label{display:block;margin-top:var(--s-2);font-weight:400}
+.c-intro p{font-size:var(--t-sm);line-height:2}
+.c-meta{display:flex;gap:var(--s-2);flex-wrap:wrap;margin-top:var(--s-4)}
+.c-log{padding:var(--s-6);display:grid;gap:var(--s-5)}
+.c-log-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-4);flex-wrap:wrap}
+.c-filter{display:flex;gap:var(--s-2);flex-wrap:wrap;font-family:var(--f-label);font-size:var(--t-xs)}
+.c-filter span{padding:var(--s-1) var(--s-3);border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.c-filter span.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.c-year{display:grid;grid-template-columns:6em minmax(0,1fr);gap:var(--s-5);border-top:1px solid var(--fg);padding-top:var(--s-3)}
+.c-year > .yy{font-family:var(--f-num);font-size:var(--t-lg);font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums}
+.c-entries{list-style:none;margin:0;padding:0;display:grid}
+.c-entries li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-1) var(--s-4);padding:var(--s-2) 0;border-bottom:1px solid var(--line)}
+.c-entries li:last-child{border-bottom:0}
+.c-entries .t{font-size:var(--t-base);line-height:1.7}
+.c-entries .m{grid-column:1;font-size:var(--t-sm);color:var(--muted);line-height:1.6}
+.c-entries .tags{grid-row:1 / span 2;grid-column:2;display:flex;gap:var(--s-1);align-items:start}
+.c-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-2);padding:0 var(--s-6) var(--s-6)}
+.c-thumbs img{width:100%;max-width:100%;aspect-ratio:1;object-fit:cover;display:block}
+
+/* ===== デザインシステム ===== */
+.ds{display:grid;gap:var(--s-7)}
+.ds h2{margin:0 0 var(--s-3);font-size:var(--t-md)}
+.ds p.note{margin:0;font-size:var(--t-sm);color:var(--ui-muted)}
+.rules{margin:0;padding:0;list-style:none;display:grid;gap:var(--s-2);font-size:var(--t-sm);max-width:52em}
+.rules li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:var(--s-4);padding:var(--s-3) 0;border-top:1px solid var(--ui-line)}
+.rules b{font-weight:700}
+.tokens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-6)}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:var(--t-sm)}
+th,td{text-align:left;padding:var(--s-2) var(--s-3);border-bottom:1px solid var(--ui-line);vertical-align:baseline;white-space:nowrap}
+th{font-weight:500;color:var(--ui-muted);font-size:var(--t-xs);letter-spacing:.08em}
+td.num{font-variant-numeric:tabular-nums}
+.skins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4)}
+.skin{border:1px solid var(--ui-line);border-radius:6px;overflow:hidden}
+.skin .site{padding:var(--s-5);display:grid;gap:var(--s-5);height:100%}
+.sw{display:flex;gap:0;border:1px solid var(--line)}
+.sw div{flex:1;height:36px}
+.skin .fontline{display:grid;gap:var(--s-1)}
+.skin .fontline .d{font-family:var(--f-display);font-size:var(--t-xl);line-height:1.1;letter-spacing:.06em}
+.skin .fontline .meta{font-family:var(--f-label);font-size:var(--t-xs);color:var(--muted);letter-spacing:.06em}
+
+@media (max-width:860px){
+  .brief,.tokens{grid-template-columns:1fr}
+  .a-hero{grid-template-columns:1fr;padding:var(--s-6) var(--s-5)}
+  .a-text{background:var(--bg)}
+  .a-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .a-field:nth-child(2n){border-right:0}
+  .a-field{border-bottom:1px solid var(--line)}
+  .a-works{grid-template-columns:1fr;padding:var(--s-6) var(--s-5)}
+  .b-wrap{grid-template-columns:1fr;padding:var(--s-6) var(--s-5)}
+  .b-title{writing-mode:horizontal-tb;flex-direction:column;justify-self:start;order:0;gap:var(--s-2)}
+  .b-title h2{letter-spacing:.12em}
+  .b-lead,.b-cols{grid-template-columns:1fr}
+  .b-photo{max-width:240px}
+  .c-intro{grid-template-columns:1fr;padding:var(--s-5)}
+  .c-log{padding:var(--s-5)}
+  .c-thumbs{padding:0 var(--s-5) var(--s-5)}
+  .c-year{grid-template-columns:1fr;gap:var(--s-2)}
+  .c-photo{aspect-ratio:4/3}
+  .skins{grid-template-columns:1fr}
+  .site-nav{padding:var(--s-3) var(--s-5)}
+}
+@media (max-width:480px){
+  .a-fields{grid-template-columns:1fr}
+  .a-field{border-right:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .panel{animation:fade .35s ease both}
+  @keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+</style>
+
+<div class="sheet">
+  <header class="sheet-head">
+    <div class="eyebrow">KANZAKI KOTONE PORTFOLIO / DESIGN DIRECTIONS</div>
+    <h1>神崎琴音ポートフォリオ　ビジュアルの方向性3案</h1>
+    <p>同じデザインシステム（文字の大きさ、余白、部品の組み方）の上で、色・書体・ひとつだけの装飾を変えた3案です。各案のトップページを実際の内容で組んでいます。気に入った案、または組み合わせたい要素を教えてください。</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="方向性の切り替え">
+    <button class="tab" role="tab" id="tab-a" aria-controls="a" data-view="a"><b>A</b>琴線<span>STRINGS</span></button>
+    <button class="tab" role="tab" id="tab-b" aria-controls="b" data-view="b"><b>B</b>台本<span>SCRIPT</span></button>
+    <button class="tab" role="tab" id="tab-c" aria-controls="c" data-view="c"><b>C</b>定点観測<span>RECORD</span></button>
+    <button class="tab" role="tab" id="tab-system" aria-controls="system" data-view="system">デザインシステム<span>SYSTEM</span></button>
+  </nav>
+
+  <!-- ============ A ============ -->
+  <section class="panel" id="a" role="tabpanel" aria-labelledby="tab-a">
+    <div class="brief">
+      <div>
+        <h2>A　琴線</h2>
+        <p>「琴線に触れる」の琴から、箏の13本の弦を画面の縦線にしました。縦線は段組みの基準も兼ねていて、文字や写真はこの線に揃えて置きます。差し色は写真のシャツの淡い薔薇色で、1本の弦にだけ使います。静かで、ことばを読ませる案です。</p>
+      </div>
+      <dl>
+        <dt>書体</dt><dd>見出し Zen Old Mincho／本文 Zen Kaku Gothic New</dd>
+        <dt>装飾</dt><dd>13本の縦線（うち1本が差し色）</dd>
+        <dt>向く場面</dt><dd>プロフィールを落ち着いて読んでほしいとき。制作側にも読者にも偏りません。</dd>
+      </dl>
+    </div>
+    <div class="mock">
+      <div class="mock-bar"><i></i><i></i><i></i><em>トップページ</em></div>
+      <div class="site dir-a">
+        <nav class="site-nav" aria-label="サイト内（見本）">
+          <span class="brand">神崎琴音</span>
+          <ul><li><a href="#a">演じる</a></li><li><a href="#a">歌う</a></li><li><a href="#a">書く</a></li><li><a href="#a">教える</a></li><li><a href="#a">写真</a></li></ul>
+        </nav>
+        <div class="a-hero">
+          <div class="a-strings" aria-hidden="true"></div>
+          <div class="a-text">
+            <div class="label">KANZAKI KOTONE</div>
+            <h2 class="a-name">神崎琴音</h2>
+            <p class="a-tag">「琴線に触れる」の<span class="koto">琴</span>です。</p>
+            <p class="a-roles">俳優、歌い手、歌唱指導、詩、エッセイ、インターネット、アルコール、情緒、愛。</p>
+          </div>
+          <img class="a-photo" src="img/portrait-river.jpg" alt="河川敷で横を向く神崎琴音のポートレート">
+        </div>
+        <div class="a-fields">
+          <div class="a-field"><div class="label">ACTING</div><h4>演じる</h4><p>生きている身体と感情の質感を、居合わせたみなさんに取りこぼさずにお渡しするための声とことばで、そこにたしかな存在を立ち上げる。</p></div>
+          <div class="a-field"><div class="label">SINGING</div><h4>歌う</h4><p>わたしのたましいは、生まれたときからずっと歌っていた。</p></div>
+          <div class="a-field"><div class="label">WRITING</div><h4>書く</h4><p>詩、エッセイ、一人芝居の台本。第18回「文芸思潮」現代詩賞 入選。</p></div>
+          <div class="a-field"><div class="label">TEACHING</div><h4>教える</h4><p><span class="pending">準備中</span></p></div>
+        </div>
+        <div class="a-works">
+          <div class="sec-head"><h3>出演作</h3><span class="label">SELECTED WORKS</span></div>
+          <ul class="works">
+            <li class="work"><span class="y">2026</span><div><div class="t">ライブ『奥の細道』</div><div class="m">構成・テキスト・歌唱</div></div></li>
+            <li class="work"><span class="y">2025</span><div><div class="t">『夜空と陸との隙間』</div><div class="m">制作「山口ちはる」プロデュース｜サリ役</div></div></li>
+            <li class="work"><span class="y">2022</span><div><div class="t">自主企画『生前葬』</div><div class="m">企画・出演・歌唱・詩</div></div></li>
+            <li class="work"><span class="y">2014</span><div><div class="t">ミュージカル『42nd Street』</div><div class="m">Seiren Musical Project 第34弾公演｜ドロシー・ブロック役</div></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ B ============ -->
+  <section class="panel" id="b" role="tabpanel" aria-labelledby="tab-b" hidden>
+    <div class="brief">
+      <div>
+        <h2>B　台本</h2>
+        <p>台本や公演パンフレットの組み方を借りた案です。名前は縦書きにし、出演作は配役表のように「作品名……役名」で並べます。ABOUTの「自分の人生を編集していく」から、校正に使う青鉛筆を差し色にしました。舞台の人だと一目で伝わります。</p>
+      </div>
+      <dl>
+        <dt>書体</dt><dd>見出し・本文 Shippori Mincho B1／ラベル Zen Kaku Gothic New</dd>
+        <dt>装飾</dt><dd>青鉛筆の囲みと書き込み（1ページに1か所まで）</dd>
+        <dt>向く場面</dt><dd>キャスティングや制作の人に、舞台経験と役の幅を先に見てほしいとき。</dd>
+      </dl>
+    </div>
+    <div class="mock">
+      <div class="mock-bar"><i></i><i></i><i></i><em>トップページ</em></div>
+      <div class="site dir-b">
+        <nav class="site-nav" aria-label="サイト内（見本）">
+          <span class="brand">神崎琴音</span>
+          <ul><li><a href="#b">演じる</a></li><li><a href="#b">歌う</a></li><li><a href="#b">書く</a></li><li><a href="#b">教える</a></li><li><a href="#b">写真</a></li></ul>
+        </nav>
+        <div class="b-wrap">
+          <div class="b-title">
+            <h2>神崎琴音</h2>
+            <p class="tag">「琴線に触れる」の琴です。</p>
+            <span class="label">KANZAKI KOTONE</span>
+          </div>
+          <div class="b-main">
+            <div class="b-lead">
+              <div>
+                <p>生きているあいだ、人は選び続ける。選ばなかったものも、偶然そこにあったものも抱えながら、自分の人生を<span class="pencil">編集<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 34 C 6 12, 60 4, 90 16 C 102 24, 94 50, 52 54 C 20 57, 4 46, 10 26"/></svg></span>していく。</p>
+                <p class="b-note">― ABOUTより</p>
+              </div>
+              <img class="b-photo" src="img/portrait-tatami.jpg" alt="畳に横たわりこちらを見る神崎琴音のポートレート">
+            </div>
+            <div class="b-cols">
+              <div>
+                <div class="sec-head"><h3>出演作</h3><span class="label">SELECTED WORKS</span></div>
+                <ul class="cast">
+                  <li><span class="yr">2025</span>『夜空と陸との隙間』<span class="lead"></span><span class="role">サリ役</span></li>
+                  <li><span class="yr">2024</span>『とある愛に連なる変奏曲、について』<span class="lead"></span><span class="role">アリス役</span></li>
+                  <li><span class="yr">2021</span>『だったらもう、どうにでもなれよ』<span class="lead"></span><span class="role">えりか役</span></li>
+                  <li><span class="yr">2020</span>『ジーンを殺さないで』<span class="lead"></span><span class="role">ゾキリス役</span></li>
+                  <li><span class="yr">2014</span>『42nd Street』<span class="lead"></span><span class="role">ドロシー・ブロック役</span></li>
+                </ul>
+              </div>
+              <div>
+                <div class="sec-head"><h3>演目</h3><span class="label">WORKS</span></div>
+                <ul class="prog">
+                  <li><span class="n">演じる<span class="label">ACTING</span></span><span aria-hidden="true">→</span></li>
+                  <li><span class="n">歌う<span class="label">SINGING</span></span><span aria-hidden="true">→</span></li>
+                  <li><span class="n">書く<span class="label">WRITING</span></span><span aria-hidden="true">→</span></li>
+                  <li><span class="n">教える<span class="label">TEACHING</span></span><span class="pending">準備中</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ C ============ -->
+  <section class="panel" id="c" role="tabpanel" aria-labelledby="tab-c" hidden>
+    <div class="brief">
+      <div>
+        <h2>C　定点観測</h2>
+        <p>ポートレートのページにある「人生の小さな定点観測」から、全分野の仕事を1本の年表にまとめる案です。演じる・歌う・書くを分けずに年ごとに並べ、タグで見分けます。写真を大きく使い、最近の仕事が先頭に来るので、活動が続いていることが伝わります。</p>
+      </div>
+      <dl>
+        <dt>書体</dt><dd>見出し・本文 IBM Plex Sans JP／年号・ラベル IBM Plex Mono</dd>
+        <dt>装飾</dt><dd>年表の太い区切り線と分野タグ</dd>
+        <dt>向く場面</dt><dd>読者やファンに近況を追ってほしいとき。更新を重ねるほど見ごたえが出ます。</dd>
+      </dl>
+    </div>
+    <div class="mock">
+      <div class="mock-bar"><i></i><i></i><i></i><em>トップページ</em></div>
+      <div class="site dir-c">
+        <nav class="site-nav" aria-label="サイト内（見本）">
+          <span class="brand">神崎琴音</span>
+          <ul><li><a href="#c">記録</a></li><li><a href="#c">演じる</a></li><li><a href="#c">歌う</a></li><li><a href="#c">書く</a></li><li><a href="#c">写真</a></li></ul>
+        </nav>
+        <img class="c-photo" src="img/portrait-gerbera.jpg" alt="ガーベラに顔を寄せる神崎琴音のポートレート">
+        <div class="c-intro">
+          <h2 class="c-name">神崎琴音<span class="label">KANZAKI KOTONE</span></h2>
+          <div>
+            <p>演じること、歌うこと、書くこと。誰かと居合わせること。人生が交差するところに立ち、そのときの現在地を確かめること。</p>
+            <div class="c-meta"><span class="chip">俳優</span><span class="chip">歌い手</span><span class="chip">歌唱指導</span><span class="chip">詩</span><span class="chip">エッセイ</span></div>
+          </div>
+        </div>
+        <div class="c-log">
+          <div class="c-log-head">
+            <div class="sec-head"><h3>記録</h3><span class="label">RECORD</span></div>
+            <div class="c-filter" aria-hidden="true"><span class="on">すべて</span><span>演じる</span><span>歌う</span><span>書く</span></div>
+          </div>
+          <div class="c-year">
+            <div class="yy">2026</div>
+            <ul class="c-entries">
+              <li><span class="t">ライブ『奥の細道』</span><span class="m">構成・テキスト・歌唱</span><span class="tags"><span class="chip">歌う</span></span></li>
+              <li><span class="t">ライブ『SPRING Mini LIVE』</span><span class="m">takaYAMAmoto企画｜出演</span><span class="tags"><span class="chip">歌う</span></span></li>
+              <li><span class="t">螺旋階段の詩</span><span class="m">パフォーマンスユニットcoinのダンス公演に寄せた書き下ろし</span><span class="tags"><span class="chip">書く</span></span></li>
+            </ul>
+          </div>
+          <div class="c-year">
+            <div class="yy">2025</div>
+            <ul class="c-entries">
+              <li><span class="t">『夜空と陸との隙間』</span><span class="m">制作「山口ちはる」プロデュース｜サリ役</span><span class="tags"><span class="chip">演じる</span></span></li>
+              <li><span class="t">『明日もう君に会えない2025』</span><span class="m">制作「山口ちはる」プロデュース「ちはる塾」｜横道役</span><span class="tags"><span class="chip">演じる</span></span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="c-thumbs">
+          <img src="img/stage.jpg" alt="舞台で歌う神崎琴音">
+          <img src="img/portrait-tatami.jpg" alt="畳に横たわる神崎琴音のポートレート">
+          <img src="img/portrait-river.jpg" alt="河川敷の神崎琴音のポートレート">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SYSTEM ============ -->
+  <section class="panel ds" id="system" role="tabpanel" aria-labelledby="tab-system" hidden>
+    <div>
+      <h2>原則</h2>
+      <ul class="rules">
+        <li><b>ことば</b><span>ABOUTや各分野の文章はNotionの原文のまま載せます。サイト側で書くのは見出し、ラベル、案内だけです。</span></li>
+        <li><b>英字</b><span>英字は見出しに添えるラベルにだけ使います（演じる｜ACTING の形）。</span></li>
+        <li><b>出演歴</b><span>どの分野でも「年／作品名／制作｜役」の順に並べ、同じ部品で表示します。</span></li>
+        <li><b>写真</b><span>トリミング以外の加工はしません。撮影者の表記がある写真はクレジットを添えます。</span></li>
+        <li><b>装飾</b><span>装飾は案ごとに1種類だけ持ちます。A は弦、B は青鉛筆、C は年表の区切り線です。</span></li>
+        <li><b>未確定</b><span>中身が決まっていない所は「準備中」と表示し、仮の文章で埋めません。</span></li>
+      </ul>
+    </div>
+
+    <div class="tokens">
+      <div>
+        <h2>文字の大きさ</h2>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>名前</th><th>サイズ</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td>2xl</td><td class="num">56px</td><td>名前（トップのみ）</td></tr>
+            <tr><td>xl</td><td class="num">36px</td><td>分野ページの見出し</td></tr>
+            <tr><td>lg</td><td class="num">24px</td><td>セクション見出し</td></tr>
+            <tr><td>md</td><td class="num">18px</td><td>リード文・作品名（大）</td></tr>
+            <tr><td>base</td><td class="num">15px</td><td>本文</td></tr>
+            <tr><td>sm</td><td class="num">13px</td><td>補足・制作｜役</td></tr>
+            <tr><td>xs</td><td class="num">11px</td><td>英字ラベル（字間 0.2em）</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <h2>余白と行</h2>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>名前</th><th>値</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td>s-2 / s-3</td><td class="num">8 / 12px</td><td>部品の中</td></tr>
+            <tr><td>s-4 / s-5</td><td class="num">16 / 24px</td><td>部品どうし</td></tr>
+            <tr><td>s-6 / s-7</td><td class="num">32 / 48px</td><td>ブロックどうし</td></tr>
+            <tr><td>s-8 / s-9</td><td class="num">64 / 96px</td><td>セクションどうし</td></tr>
+            <tr><td>行の高さ</td><td class="num">1.95</td><td>和文の本文</td></tr>
+            <tr><td>行の長さ</td><td class="num">34字前後</td><td>本文の最大幅</td></tr>
+            <tr><td>角丸</td><td class="num">2px</td><td>カードとタグのみ</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div>
+      <h2>部品と3つのスキン</h2>
+      <p class="note" style="margin-bottom:var(--s-4)">部品の構造は共通で、色と書体の変数だけを差し替えています。動画サンプルはYouTubeのURLをいただいた後にリンクします。</p>
+      <div class="skins">
+        <div class="skin"><div class="site dir-a">
+          <div class="fontline"><span class="d">琴線</span><span class="meta">A / Zen Old Mincho + Zen Kaku Gothic New</span></div>
+          <div class="sw" aria-label="配色"><div style="background:var(--bg)"></div><div style="background:var(--soft)"></div><div style="background:var(--line)"></div><div style="background:var(--muted)"></div><div style="background:var(--accent)"></div><div style="background:var(--fg)"></div></div>
+          <div class="sec-head"><h3>歌う</h3><span class="label">SINGING</span></div>
+          <ul class="works"><li class="work"><span class="y">2015</span><div><div class="t">ミュージカル『Previous Day』</div><div class="m">MC Square｜女の子役</div></div></li></ul>
+          <div class="sample"><div class="frame"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg></div><div class="body"><div class="t">Astonishing</div><div class="m">ミュージカル『Little Women』より｜2022『生前葬』</div><div class="state">動画リンク準備中</div></div></div>
+          <ul class="linkrow"><li><a href="https://note.com/kotone_zoro" target="_blank" rel="noopener">note</a></li><li><a href="https://www.instagram.com/kotone_zoro/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://x.com/kotone_zoro" target="_blank" rel="noopener">X</a></li></ul>
+        </div></div>
+        <div class="skin"><div class="site dir-b">
+          <div class="fontline"><span class="d">台本</span><span class="meta">B / Shippori Mincho B1 + Zen Kaku Gothic New</span></div>
+          <div class="sw" aria-label="配色"><div style="background:var(--bg)"></div><div style="background:var(--soft)"></div><div style="background:var(--line)"></div><div style="background:var(--muted)"></div><div style="background:var(--accent)"></div><div style="background:var(--fg)"></div></div>
+          <div class="sec-head"><h3>歌う</h3><span class="label">SINGING</span></div>
+          <ul class="works"><li class="work"><span class="y">2015</span><div><div class="t">ミュージカル『Previous Day』</div><div class="m">MC Square｜女の子役</div></div></li></ul>
+          <div class="sample"><div class="frame"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg></div><div class="body"><div class="t">Astonishing</div><div class="m">ミュージカル『Little Women』より｜2022『生前葬』</div><div class="state">動画リンク準備中</div></div></div>
+          <ul class="linkrow"><li><a href="https://note.com/kotone_zoro" target="_blank" rel="noopener">note</a></li><li><a href="https://www.instagram.com/kotone_zoro/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://x.com/kotone_zoro" target="_blank" rel="noopener">X</a></li></ul>
+        </div></div>
+        <div class="skin"><div class="site dir-c">
+          <div class="fontline"><span class="d">定点観測</span><span class="meta">C / IBM Plex Sans JP + IBM Plex Mono</span></div>
+          <div class="sw" aria-label="配色"><div style="background:var(--bg)"></div><div style="background:var(--soft)"></div><div style="background:var(--line)"></div><div style="background:var(--muted)"></div><div style="background:var(--accent)"></div><div style="background:var(--fg)"></div></div>
+          <div class="sec-head"><h3>歌う</h3><span class="label">SINGING</span></div>
+          <ul class="works"><li class="work"><span class="y">2015</span><div><div class="t">ミュージカル『Previous Day』</div><div class="m">MC Square｜女の子役</div></div></li></ul>
+          <div class="sample"><div class="frame"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg></div><div class="body"><div class="t">Astonishing</div><div class="m">ミュージカル『Little Women』より｜2022『生前葬』</div><div class="state">動画リンク準備中</div></div></div>
+          <ul class="linkrow"><li><a href="https://note.com/kotone_zoro" target="_blank" rel="noopener">note</a></li><li><a href="https://www.instagram.com/kotone_zoro/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://x.com/kotone_zoro" target="_blank" rel="noopener">X</a></li></ul>
+        </div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var views=["a","b","c","system"];
+  function show(v){
+    if(views.indexOf(v)<0) v="a";
+    views.forEach(function(id){
+      document.getElementById(id).hidden = id!==v;
+      document.getElementById("tab-"+id).setAttribute("aria-selected", id===v ? "true":"false");
+    });
+  }
+  document.querySelectorAll(".tab").forEach(function(b){
+    b.addEventListener("click",function(){ var v=b.dataset.view; if(location.hash!=="#"+v){ location.hash=v; } else { show(v); } });
+  });
+  // 見本ナビのリンクはタブ切替だけに使う
+  window.addEventListener("hashchange",function(){ show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
+})();
+</script>
