@@ -213,6 +213,9 @@ img{display:block;max-width:100%;height:auto}
 .site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s-4) var(--s-6);padding-block:var(--s-5) var(--s-7)}
 .site-foot .who{font-family:var(--f-display);font-size:var(--t-base);letter-spacing:.16em}
 .site-foot ul{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);list-style:none;margin:0;padding:0;font-family:var(--f-gothic);font-size:var(--t-sm);letter-spacing:.04em}
+.site-foot .wrap.foot-row{padding-bottom:var(--s-5)}
+.site-foot .foot-contact{display:block;padding-block:var(--s-2) var(--s-7);text-align:center;font-family:var(--f-gothic);font-size:var(--t-sm);letter-spacing:.04em;line-height:2}
+.site-foot .foot-contact p{margin:0}
 
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;gap:var(--s-5);padding-block:var(--s-6) 0}
@@ -589,7 +592,7 @@ img{display:block;max-width:100%;height:auto}
 <main id="view-set" data-view="set" hidden><div class="wrap" id="set-root"></div></main>
 
 <footer class="site-foot">
-  <div class="wrap">
+  <div class="wrap foot-row">
     <span class="who">神崎琴音</span>
     <ul>
       <li><a href="https://x.com/kotone_zoro" target="_blank" rel="noopener">X</a></li>
@@ -597,6 +600,11 @@ img{display:block;max-width:100%;height:auto}
       <li><a href="https://note.com/kotone_zoro" target="_blank" rel="noopener">note</a></li>
       <li><a href="https://youtube.com/@kotone_zoro?si=tOYvj3Agtn5PzTfj" target="_blank" rel="noopener">YouTube</a></li>
     </ul>
+  </div>
+  <div class="wrap foot-contact">
+    <p>ご連絡・お問い合わせ</p>
+    <p><a href="mailto:uk.obred.ck115@gmail.com">uk.obred.ck115@gmail.com</a></p>
+    <p>または各種SNSのDMまでお願いいたします。</p>
   </div>
 </footer>
 
